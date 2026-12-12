@@ -3,6 +3,7 @@ dist/
 coverage/
 .turbo/
 *.tsbuildinfo
+.environment
 .env
 .env.*
 !.env.example
@@ -11,3 +12,5 @@ coverage/
 .idea/
 .vscode/*
 !.vscode/settings.json
+!.vscode/extensions.json
+secrets/
