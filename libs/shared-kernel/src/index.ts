@@ -1,0 +1,10 @@
+// libs/shared-kernel — public surface.
+//
+// TODO(you, stage stage 1): The few concepts every bounded context truly shares: Money, Currency, TenantId, MemberId, Result, Clock, IdGenerator, DomainError. Keep it under ~10 types or it becomes a shared *database* of models.
+//
+// Keep this file as the ONLY entry point. Rules:
+//  - export interfaces/classes, never internal helpers
+//  - no imports from apps/ or services/ (that would invert the dependency direction)
+//  - no business concepts (Order, Invoice) — this is platform code
+
+export {};

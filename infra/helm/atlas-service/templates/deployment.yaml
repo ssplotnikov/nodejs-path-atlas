@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "atlas-service.fullname" . }}
+  labels:
+    {{- include "atlas-service.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: {{ include "atlas-service.fullname" . }}
+  template:
+    metadata:
+      labels:
+        {{- include "atlas-service.labels" . | nindent 8 }}
+    spec:
+      containers:
+        - name: app
+          image: "{{ .Values.image.repository }}:{{ required "image.tag is required" .Values.image.tag }}"
+          ports: [{ name: http, containerPort: 3000 }]
+          env:
+            {{- range $k, $v := .Values.env }}
+            - name: {{ $k }}
+              value: {{ $v | quote }}
+            {{- end }}
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+          livenessProbe:
+            httpGet: { path: "{{ .Values.probes.liveness }}", port: http }
+          readinessProbe:
+            httpGet: { path: "{{ .Values.probes.readiness }}", port: http }

@@ -1,0 +1,10 @@
+# infra/local/prometheus.yml
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: atlas-monolith
+    metrics_path: /metrics
+    static_configs:
+      # TODO(you, stage 6): wire this to the monolith / service metrics endpoint.
+      - targets: ["host.docker.internal:3000"]

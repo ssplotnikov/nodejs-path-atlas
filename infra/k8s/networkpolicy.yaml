@@ -1,0 +1,25 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: __SERVICE__-default-deny
+  namespace: __NAMESPACE__
+spec:
+  podSelector: { matchLabels: { app: __SERVICE__ } }
+  policyTypes: [Ingress, Egress]
+  # Default deny: every network edge becomes a reviewed decision instead of an accident.
+  ingress: []
+  egress: []
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: __SERVICE__-allow-dns
+  namespace: __NAMESPACE__
+spec:
+  podSelector: { matchLabels: { app: __SERVICE__ } }
+  policyTypes: [Egress]
+  egress:
+    - to:
+        - namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: kube-system } }
+      ports: [{ protocol: UDP, port: 53 }, { protocol: TCP, port: 53 }]
+    # TODO(you): allow DB / broker / cache namespaces by label selector + port only.

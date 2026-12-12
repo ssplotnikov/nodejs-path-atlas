@@ -1,0 +1,18 @@
+{
+  "name": "@atlas/service-payments",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "node --watch --enable-source-maps dist/main.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint src --max-warnings=0",
+    "test": "vitest run test/unit",
+    "test:integration": "vitest run test/integration"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}
+// TODO(you, stage 4): add real deps as you need them (one at a time, one ADR if it is a one-way door).

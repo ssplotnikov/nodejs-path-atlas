@@ -1,0 +1,18 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: __SERVICE__
+  namespace: __NAMESPACE__
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-body-size: "1m"
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "15"
+    # TODO(you, stage 5): tenant-aware rate limiting belongs at the edge, not in app code.
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: __SERVICE__.atlas.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend: { service: { name: __SERVICE__, port: { name: http } } }

@@ -1,0 +1,30 @@
+# infra/helm/atlas-service/values.yaml
+image:
+  repository: ghcr.io/you/__SERVICE__
+  tag: ""            # git sha set by CI; never "latest"
+  pullPolicy: IfNotPresent
+
+replicaCount: 2
+
+resources:
+  requests: { cpu: 100m, memory: 256Mi }
+  limits: { cpu: 500m, memory: 512Mi }
+
+probes:
+  liveness: /health/live
+  readiness: /health/ready
+
+env: {}
+secretsRef: __SERVICE__-secrets
+
+hpa:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 70
+
+networkPolicy:
+  enabled: true
+  egressAllow: []    # explicit list only
+
+# TODO(you, stage 5): podDisruptionBudget, serviceMonitor, canary block.
