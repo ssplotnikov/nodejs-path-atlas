@@ -2,7 +2,10 @@
   "$schema": "https://turbo.build/schema.json",
   "globalDependencies": [
     "tooling/tsconfig/base.json",
-    "tooling/eslint-config/index.js"
+    "tooling/eslint-config/index.js",
+    "tooling/eslint-config/package.json",
+    "eslint.config.mjs",
+    "tools-depcruise.mjs"
   ],
   "tasks": {
     "build": { "dependsOn": ["^build"], "outputs": ["dist/**"] },

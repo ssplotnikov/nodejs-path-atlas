@@ -1,6 +1,6 @@
 # analytics service
 
-**Bounded context:** Analytics & Experimentation  ·  **Introduced at:** stage 6
+**Bounded context:** Analytics & Experimentation · **Introduced at:** stage 6
 **Role in one sentence:** owns read models, daily metric rollups, experiment assignments (NO write authority elsewhere).
 
 ## Data ownership
