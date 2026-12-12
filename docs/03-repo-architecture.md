@@ -72,24 +72,24 @@ nodejs-path-atlas/
 └── README.md
 ```
 
----
+______________________________________________________________________
 
 ## Why each top-level folder exists
 
-| Folder | Reason it exists | Why not put it elsewhere |
-|--------|------------------|--------------------------|
-| `apps/` | A process you can start. Anything with a `main` and an image. | Services need deploy lifecycle; libraries do not. |
-| `services/` | Bounded contexts you extracted. One owner, one SLO, one datastore. | Keeping them in `apps/` blurs "process" with "domain boundary". |
-| `libs/contracts` | Interfaces that cross service boundaries: HTTP + event schemas. | Contracts must be reviewable and versioned *before* implementation. |
-| `libs/shared-kernel` | The few concepts every BC agrees on (money, ids). | Dangerous if large: model sharing = coupling. Keep < ~10 types. |
-| `libs/platform-*` | Cross-cutting technical capability, domain-free. | Copy-pasting tracing setup into 9 services is how drift starts. |
-| `tooling/` | Repo-wide standards: lint, tsconfig, scaffolds. | Standards must be one file, not 40 opinions. |
-| `infra/` | Runtime environments are code too. | Lives apart from app code so app PRs are not blocked by infra PRs, yet same repo for atomic changes. |
-| `tests/` | Tests that need *more than one* package. | Unit/integration tests must live next to the code they test. |
-| `ops/` | SLOs, alerts, runbooks. | Observability is a deliverable, not a side quest. |
-| `docs/` | The reasoning: ADRs, blueprint, journal. | Code says *what*, docs say *why* — and *why* rots fastest, so it needs a home. |
+| Folder               | Reason it exists                                                   | Why not put it elsewhere                                                                             |
+| -------------------- | ------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------- |
+| `apps/`              | A process you can start. Anything with a `main` and an image.      | Services need deploy lifecycle; libraries do not.                                                    |
+| `services/`          | Bounded contexts you extracted. One owner, one SLO, one datastore. | Keeping them in `apps/` blurs "process" with "domain boundary".                                      |
+| `libs/contracts`     | Interfaces that cross service boundaries: HTTP + event schemas.    | Contracts must be reviewable and versioned *before* implementation.                                  |
+| `libs/shared-kernel` | The few concepts every BC agrees on (money, ids).                  | Dangerous if large: model sharing = coupling. Keep < ~10 types.                                      |
+| `libs/platform-*`    | Cross-cutting technical capability, domain-free.                   | Copy-pasting tracing setup into 9 services is how drift starts.                                      |
+| `tooling/`           | Repo-wide standards: lint, tsconfig, scaffolds.                    | Standards must be one file, not 40 opinions.                                                         |
+| `infra/`             | Runtime environments are code too.                                 | Lives apart from app code so app PRs are not blocked by infra PRs, yet same repo for atomic changes. |
+| `tests/`             | Tests that need *more than one* package.                           | Unit/integration tests must live next to the code they test.                                         |
+| `ops/`               | SLOs, alerts, runbooks.                                            | Observability is a deliverable, not a side quest.                                                    |
+| `docs/`              | The reasoning: ADRs, blueprint, journal.                           | Code says *what*, docs say *why* — and *why* rots fastest, so it needs a home.                       |
 
----
+______________________________________________________________________
 
 ## Anatomy of one deployable app (same shape in `apps/` and `services/`)
 
@@ -152,20 +152,20 @@ services/ordering/
 
 ### Naming conventions
 
-| Thing | Convention | Example |
-|-------|-----------|---------|
-| Folder | kebab-case, plural for aggregates/capabilities | `order-items/`, `payments/` |
-| File | `<name>.<role>.ts` | `place-order.use-case.ts`, `order.repository.ts` |
-| Class | role suffix always | `PlaceOrderUseCase`, `OrderController`, `OrderOrmEntity`, `PostgresOrderRepository` |
-| Port vs adapter | interface = noun; adapter = technology-prefixed | `OrderRepository` / `PostgresOrderRepository` |
-| Event class | past tense + `Event` | `OrderPlacedEvent` |
-| Command | imperative + `Command` | `PlaceOrderCommand` |
-| DTO | transport suffix | `CreateOrderRequestDto`, `OrderResponseDto` |
-| DI token | `<NAME>_TOKEN` const or `Symbol` | `ORDER_REPOSITORY` |
-| Env var | SCREAMING_SNAKE with prefix | `ORDERING_DB_URL` |
-| Metric | `<service>_<subject>_<unit>` | `ordering_place_order_duration_ms` |
-| Migration | timestamp + verb + subject | `20250310120000_create_orders` |
-| ADR | `NNNN-kebab-title.md` | `0003-outbox-over-2pc.md` |
+| Thing           | Convention                                      | Example                                                                             |
+| --------------- | ----------------------------------------------- | ----------------------------------------------------------------------------------- |
+| Folder          | kebab-case, plural for aggregates/capabilities  | `order-items/`, `payments/`                                                         |
+| File            | `<name>.<role>.ts`                              | `place-order.use-case.ts`, `order.repository.ts`                                    |
+| Class           | role suffix always                              | `PlaceOrderUseCase`, `OrderController`, `OrderOrmEntity`, `PostgresOrderRepository` |
+| Port vs adapter | interface = noun; adapter = technology-prefixed | `OrderRepository` / `PostgresOrderRepository`                                       |
+| Event class     | past tense + `Event`                            | `OrderPlacedEvent`                                                                  |
+| Command         | imperative + `Command`                          | `PlaceOrderCommand`                                                                 |
+| DTO             | transport suffix                                | `CreateOrderRequestDto`, `OrderResponseDto`                                         |
+| DI token        | `<NAME>_TOKEN` const or `Symbol`                | `ORDER_REPOSITORY`                                                                  |
+| Env var         | SCREAMING_SNAKE with prefix                     | `ORDERING_DB_URL`                                                                   |
+| Metric          | `<service>_<subject>_<unit>`                    | `ordering_place_order_duration_ms`                                                  |
+| Migration       | timestamp + verb + subject                      | `20250310120000_create_orders`                                                      |
+| ADR             | `NNNN-kebab-title.md`                           | `0003-outbox-over-2pc.md`                                                           |
 
 ### Dependency law (enforced, not suggested)
 
@@ -178,6 +178,7 @@ cross-service: only libs/contracts
 ```
 
 Enforcement tools (stage 1, day one — cheaper than a refactor later):
+
 - ESLint `no-restricted-imports` patterns per folder.
 - `dependency-cruiser` rules: forbid `domain → infrastructure`, forbid deep cross-module imports.
 - `tsc --noEmit` + path aliases without wildcards (`@ordering/domain` not `@ordering/*`).
@@ -189,34 +190,35 @@ Enforcement tools (stage 1, day one — cheaper than a refactor later):
 @atlas/contracts, @atlas/shared-kernel, @atlas/platform-*   → libs
 @ordering/*                                                 → services/ordering/src
 ```
+
 Rule: no `../../..` deeper than one level. If you need three, the folder structure is wrong.
 
----
+______________________________________________________________________
 
 ## Where does new code go? (decision tree)
 
 1. Is it started by a human/scheduler/HTTP client? → `apps/` or `services/` entry, not a lib.
-2. Is it a business rule? → `<module>/domain` (entity/VO/policy). Never in a controller.
-3. Is it coordinating steps? → `<module>/application/use-cases`.
-4. Is it talking to a DB/broker/3rd party? → `<module>/infrastructure`.
-5. Is it needed by ≥2 services and domain-free? → `libs/platform-*`.
-6. Is it a cross-service wire format? → `libs/contracts` (schema first, then generated type).
-7. Is it a concept that *every* BC truly shares (Money)? → `libs/shared-kernel` (add reluctantly).
-8. Is it a repo-wide rule? → `tooling/`.
-9. Is it a test needing 2+ packages? → `tests/`.
-10. Otherwise: it probably belongs in the module you were already in.
+1. Is it a business rule? → `<module>/domain` (entity/VO/policy). Never in a controller.
+1. Is it coordinating steps? → `<module>/application/use-cases`.
+1. Is it talking to a DB/broker/3rd party? → `<module>/infrastructure`.
+1. Is it needed by ≥2 services and domain-free? → `libs/platform-*`.
+1. Is it a cross-service wire format? → `libs/contracts` (schema first, then generated type).
+1. Is it a concept that *every* BC truly shares (Money)? → `libs/shared-kernel` (add reluctantly).
+1. Is it a repo-wide rule? → `tooling/`.
+1. Is it a test needing 2+ packages? → `tests/`.
+1. Otherwise: it probably belongs in the module you were already in.
 
----
+______________________________________________________________________
 
 ## Growth path of the repo (this is the point of the exercise)
 
-| Stage | Repo shape |
-|-------|-----------|
-| 1–4 | `apps/atlas-monolith` + `libs/shared-kernel` + `platform-*` grow; `services/` empty |
-| 5 | 1–2 contexts extracted to `services/`; `api-gateway` + `contracts/` appear; `tests/contract` activated |
-| 6 | `ops/` filled; telemetry becomes a lib everyone imports; load tests in `tests/load` |
-| 7 | `infra/terraform` real; projections/CDC under `analytics`; retention jobs in `worker-scheduler` |
-| 8 | `docs/blueprint.md` + paved road in `tooling/generators`; fitness functions in CI |
+| Stage | Repo shape                                                                                             |
+| ----- | ------------------------------------------------------------------------------------------------------ |
+| 1–4   | `apps/atlas-monolith` + `libs/shared-kernel` + `platform-*` grow; `services/` empty                    |
+| 5     | 1–2 contexts extracted to `services/`; `api-gateway` + `contracts/` appear; `tests/contract` activated |
+| 6     | `ops/` filled; telemetry becomes a lib everyone imports; load tests in `tests/load`                    |
+| 7     | `infra/terraform` real; projections/CDC under `analytics`; retention jobs in `worker-scheduler`        |
+| 8     | `docs/blueprint.md` + paved road in `tooling/generators`; fitness functions in CI                      |
 
 Anti-pattern to avoid: creating all 8 services in week one. An empty `services/` folder is a
 *reminder of the cost*, not an invitation.

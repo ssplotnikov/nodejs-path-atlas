@@ -3,7 +3,7 @@
 Runtime concerns, split from business concerns. Everything here is a *deliverable*, and each item
 answers "how do I run and debug this at 3 a.m.?".
 
----
+______________________________________________________________________
 
 ## 1. Local development (stage 1 onwards)
 
@@ -17,6 +17,7 @@ infra/local/docker-compose.yml
   grafana + prometheus (dashboards, metrics)
   mailhog           (fake email for Notifications)
 ```
+
 Rules: one command to start (`pnpm infra:up`), copy `.env.example` → `.env`, no real secrets locally,
 every service container has a healthcheck so compose ordering is deterministic.
 
@@ -31,11 +32,11 @@ every service container has a healthcheck so compose ordering is deterministic.
 
 ## 3. Configuration & secrets
 
-| Env | Source | Rule |
-|-----|--------|------|
-| local | `.env` (gitignored) + `.env.example` (committed) | fake credentials only |
-| CI | ephemeral, injected per job | no prod secrets in CI for tests |
-| prod | secret manager (Vault/AWS SM) → K8s secret or CSI mount | never in image, never in repo, rotated |
+| Env   | Source                                                  | Rule                                   |
+| ----- | ------------------------------------------------------- | -------------------------------------- |
+| local | `.env` (gitignored) + `.env.example` (committed)        | fake credentials only                  |
+| CI    | ephemeral, injected per job                             | no prod secrets in CI for tests        |
+| prod  | secret manager (Vault/AWS SM) → K8s secret or CSI mount | never in image, never in repo, rotated |
 
 Validation at boot with a schema; app refuses to start on invalid config (fail fast, fail loud).
 Every env var is prefixed per service (`ORDERING_DB_URL`) so a shared cluster stays debuggable.
@@ -50,6 +51,7 @@ Every env var is prefixed per service (`ORDERING_DB_URL`) so a shared cluster st
    (dependency-cruiser)    → 10 push + sign
 5 unit tests               → 11 deploy staging → smoke → manual gate → prod (canary)
 ```
+
 - Every step must be runnable locally with the same command (`pnpm verify`).
 - Cache turbo outputs; failing fast on lint saves 10 minutes per PR.
 - Deploy = same artifact promoted, never rebuilt per env.
@@ -68,13 +70,13 @@ Every env var is prefixed per service (`ORDERING_DB_URL`) so a shared cluster st
 
 ## 6. Observability contract (every service, no exceptions)
 
-| Signal | Minimum | Where |
-|--------|---------|-------|
-| Logs | JSON, level, service, env, traceId, tenantId (never PII/body) | stdout → collector |
-| Metrics | RED per route; queue lag; DB pool wait; event-loop lag; heap | /metrics |
-| Traces | one span per inbound request, outbound HTTP, DB query, broker publish/consume | OTLP |
-| Health | `/health/live`, `/health/ready` (dependencies + shutdown flag) | k8s probes |
-| Profile | on-demand heap/CPU snapshot command in runbook | stage 6+ |
+| Signal  | Minimum                                                                       | Where              |
+| ------- | ----------------------------------------------------------------------------- | ------------------ |
+| Logs    | JSON, level, service, env, traceId, tenantId (never PII/body)                 | stdout → collector |
+| Metrics | RED per route; queue lag; DB pool wait; event-loop lag; heap                  | /metrics           |
+| Traces  | one span per inbound request, outbound HTTP, DB query, broker publish/consume | OTLP               |
+| Health  | `/health/live`, `/health/ready` (dependencies + shutdown flag)                | k8s probes         |
+| Profile | on-demand heap/CPU snapshot command in runbook                                | stage 6+           |
 
 Sampling: head sample ~10 % in prod, tail-sample all errors and > p99 latency.
 Cardinality rules: allowed label set per metric; tenant/user ids are **not** metric labels.
@@ -99,12 +101,12 @@ Cardinality rules: allowed label set per metric; tenant/user ids are **not** met
 
 ## 9. Environments
 
-| Env | Purpose | Data | Access |
-|-----|---------|------|--------|
-| local | dev loop | seeds, docker | you |
-| CI | automated tests | ephemeral containers | pipeline |
-| staging | prod-like, deploy rehearsal, load tests | anonymised subset | team |
-| prod | real tenants | real | break-glass only, audited |
+| Env     | Purpose                                 | Data                 | Access                    |
+| ------- | --------------------------------------- | -------------------- | ------------------------- |
+| local   | dev loop                                | seeds, docker        | you                       |
+| CI      | automated tests                         | ephemeral containers | pipeline                  |
+| staging | prod-like, deploy rehearsal, load tests | anonymised subset    | team                      |
+| prod    | real tenants                            | real                 | break-glass only, audited |
 
 Rule: staging must differ from prod in *size*, never in *shape* (same migration path, same probes,
 same secrets mechanism) — otherwise staging green means nothing.

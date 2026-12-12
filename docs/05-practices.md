@@ -2,7 +2,7 @@
 
 These are process habits, not ceremonies. Each rule states what it prevents.
 
----
+______________________________________________________________________
 
 ## 1. Working backwards (Amazon) — decide before you build
 
@@ -21,6 +21,7 @@ longer means unclear thinking.
 docs/rfc/NNNN-title.md         # proposal, open for comment 48h
 docs/adr/NNNN-title.md         # the decision, immutable once accepted
 ```
+
 - RFC lists alternatives and explicitly says what would change your mind.
 - ADR is short: context → decision → alternatives → consequences (good AND bad) → status.
 - Reversal = new ADR that supersedes the old one. Never edit history.
@@ -30,13 +31,14 @@ docs/adr/NNNN-title.md         # the decision, immutable once accepted
 ## 3. Code review that catches real problems
 
 Reviewer asks, in order:
+
 1. **Correctness** — invariants, authz path, transaction boundaries, idempotency, error paths.
-2. **Blast radius** — what breaks for other tenants/consumers if this is wrong?
-3. **Operability** — logs, metrics, trace, alert, rollback. Can I debug this at 3 a.m.?
-4. **Tests** — does a test fail if I delete this logic? (Mutation-style thinking.)
-5. **Readability** — names, one-sentence function purpose, no dead code.
-6. **Performance** — N+1, unbounded query, missing index, sync loop with `await`.
-7. **Style** — automated; a human should never comment on formatting.
+1. **Blast radius** — what breaks for other tenants/consumers if this is wrong?
+1. **Operability** — logs, metrics, trace, alert, rollback. Can I debug this at 3 a.m.?
+1. **Tests** — does a test fail if I delete this logic? (Mutation-style thinking.)
+1. **Readability** — names, one-sentence function purpose, no dead code.
+1. **Performance** — N+1, unbounded query, missing index, sync loop with `await`.
+1. **Style** — automated; a human should never comment on formatting.
 
 PR hygiene: < 400 changed lines, one concern, self-reviewed, description = problem → approach →
 risk → how verified. Squash to a meaningful message; no "fix", "wip", "final2".
@@ -48,7 +50,7 @@ Severity labels used in this repo: `blocker` (data/security/outage), `major` (co
 
 - [ ] Behaviour tested at the lowest useful layer + one journey-level test if user-visible
 - [ ] Failure modes: timeout, duplicate, retry, partial write, broker down — at least considered,
-      ideally asserted
+  ideally asserted
 - [ ] Observability: structured log + metric + span on new paths
 - [ ] Migration reviewed (forward-only, backwards compatible, rollback plan)
 - [ ] Contract change? versioned + dual-write/dual-read window documented

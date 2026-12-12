@@ -14,11 +14,11 @@ section, rewrite it.
 
 ## Options considered
 
-| Option | Pros | Cons | Cost to operate | When it would be the right choice |
-|--------|------|------|-----------------|-----------------------------------|
-| A (chosen) | | | | |
-| B | | | | |
-| C — do nothing | | | | |
+| Option         | Pros | Cons | Cost to operate | When it would be the right choice |
+| -------------- | ---- | ---- | --------------- | --------------------------------- |
+| A (chosen)     |      |      |                 |                                   |
+| B              |      |      |                 |                                   |
+| C — do nothing |      |      |                 |                                   |
 
 ## Decision
 

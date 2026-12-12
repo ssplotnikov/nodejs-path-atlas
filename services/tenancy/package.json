@@ -15,4 +15,3 @@
   "dependencies": {},
   "devDependencies": {}
 }
-// TODO(you, stage 3): add real deps as you need them (one at a time, one ADR if it is a one-way door).

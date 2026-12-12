@@ -1,6 +1,7 @@
 # infra/terraform (stage 7)
 
 Rules that keep IaC from becoming a second codebase nobody trusts:
+
 - remote state + locking from day one; never commit tfstate
 - one folder/workspace per environment; no applying prod from a laptop
 - every resource tagged Environment + Owner (cost and incident attribution)

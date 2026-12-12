@@ -17,7 +17,7 @@ the next makes sense. Starting them out of order is the #1 source of confusing f
 
 Expected time from zero: **~4 minutes** first time (images pull), ~20 seconds after.
 
----
+______________________________________________________________________
 
 ## 0. Prerequisites (once per machine)
 
@@ -27,6 +27,7 @@ corepack enable && corepack prepare pnpm@9.12.0 --activate
 pnpm -v            # 9.x
 docker -v && docker compose version
 ```
+
 Docker Desktop must be **running** (whale icon steady). Without it, steps 1 and 2 are impossible.
 
 ## 1. Install workspace dependencies (once per change of package.json)
@@ -35,6 +36,7 @@ Docker Desktop must be **running** (whale icon steady). Without it, steps 1 and 
 cd ~/Documents/personal/nodejs-path-atlas
 pnpm install
 ```
+
 Expected: `node_modules` at root + `node_modules/.pnpm`. Nothing compiles yet — that is normal until
 `apps/atlas-monolith/src/main.ts` exists (docs/13 step 8).
 
@@ -45,20 +47,21 @@ cp infra/local/.env.example infra/local/.env     # once
 pnpm infra:up
 docker compose -f infra/local/docker-compose.yml ps
 ```
+
 Expected: postgres, redis, broker → `healthy`; otel-collector, jaeger, prometheus, grafana, mailhog → `running`.
 
 What each container is for, and when **you** actually need it:
 
-| Container | Port (host) | Needed from | Why |
-|---|---|---|---|
-| postgres | 5433 | stage 2 | the only source of truth; non-default port so a wrong config is loud |
-| redis | 6380 | stage 5 | cache, distributed lock, rate limit, idempotency store |
-| broker (rabbitmq) | 5672 / UI 15672 | stage 4 | outbox relay, consumers, DLQ |
-| otel-collector | 4317/4318 | stage 5 | receives OTLP from the app |
-| jaeger | 16686 | stage 5 | trace UI |
-| prometheus | 9090 | stage 5 | scrapes /metrics |
-| grafana | 3001 | stage 5 | dashboards (anonymous admin locally) |
-| mailhog | 8025 / SMTP 1025 | stage 4 | fake email inbox for Notifications |
+| Container         | Port (host)      | Needed from | Why                                                                  |
+| ----------------- | ---------------- | ----------- | -------------------------------------------------------------------- |
+| postgres          | 5433             | stage 2     | the only source of truth; non-default port so a wrong config is loud |
+| redis             | 6380             | stage 5     | cache, distributed lock, rate limit, idempotency store               |
+| broker (rabbitmq) | 5672 / UI 15672  | stage 4     | outbox relay, consumers, DLQ                                         |
+| otel-collector    | 4317/4318        | stage 5     | receives OTLP from the app                                           |
+| jaeger            | 16686            | stage 5     | trace UI                                                             |
+| prometheus        | 9090             | stage 5     | scrapes /metrics                                                     |
+| grafana           | 3001             | stage 5     | dashboards (anonymous admin locally)                                 |
+| mailhog           | 8025 / SMTP 1025 | stage 4     | fake email inbox for Notifications                                   |
 
 **Minimal path:** at stage 1 you need **nothing** running — the health endpoint with no dependencies works.
 Start `postgres` alone when you reach stage 2: `docker compose -f infra/local/docker-compose.yml up -d postgres`.
@@ -70,6 +73,7 @@ Start `postgres` alone when you reach stage 2: `docker compose -f infra/local/do
 docker compose -f infra/local/docker-compose.yml exec postgres \
   psql -U atlas -d atlas -c 'select 1'
 ```
+
 Then your migration runner (`tooling/scripts` or the ORM CLI you chose in ADR-0003).
 Expected: tables `orders, order_lines, idempotency_keys, outbox, audit_entries` exist:
 `psql -U atlas -d atlas -c '\dt'`.
@@ -81,14 +85,19 @@ Optional but recommended: an **idempotent seed** (tenant + member + 2 SKUs) so e
 pnpm --filter @atlas/app-atlas-monolith build
 PORT=3000 node apps/atlas-monolith/dist/main.js
 ```
+
 Dev loop alternative (rebuild + restart on change):
+
 ```bash
 pnpm --filter @atlas/app-atlas-monolith dev
 ```
+
 Expected first lines (structured, no secrets):
+
 ```
 {"level":"info","service":"atlas-monolith","env":"development","port":3000,"commit":"<sha>","msg":"listening"}
 ```
+
 If the process exits non-zero in < 2s → config validation failed. That is **correct behaviour**; read the
 single error line, fix the env var, restart.
 
@@ -100,6 +109,7 @@ curl -i localhost:3000/health/ready                 # 200; 503 if postgres is st
 curl -i localhost:3000/metrics | head               # stage 5+
 curl -i localhost:3000/v1/orders                    # 401 once authz exists (deny by default)
 ```
+
 Smoke list for "the whole system is up" (tick all before you believe it):
 
 ```
@@ -119,6 +129,7 @@ Smoke list for "the whole system is up" (tick all before you believe it):
 pnpm --filter @atlas/app-worker-scheduler build
 node apps/worker-scheduler/dist/main.js
 ```
+
 Rules that must hold: it is a **singleton** (never run N copies), it publishes the outbox, runs cron,
 replays the DLQ. Stop the broker and watch its lag metric grow — that is the correct behaviour, not a bug.
 
@@ -128,6 +139,7 @@ replays the DLQ. Stop the broker and watch its lag metric grow — that is the c
 node apps/cli/dist/main.js replay --queue notifications --id <dlqId> --yes
 node apps/cli/dist/main.js seed --tenants 2 --yes
 ```
+
 Destructive commands require `--yes` and print a machine-readable summary.
 
 ## 8. nginx — is it needed?
@@ -149,6 +161,7 @@ docker compose -f infra/local/docker-compose.yml --profile edge up -d nginx
 curl -i localhost:8080/health/live          # proxied to your app on :3000
 open http://localhost:8080/v1/orders
 ```
+
 What it demonstrates (and why it is worth doing once): one entry point, `X-Request-Id` generation,
 `client_max_body_size`, `proxy_read_timeout`, and a per-IP rate limit. In K8s the equivalent is the
 Ingress you already have in `infra/k8s/ingress.yaml` — same ideas, different YAML.
@@ -165,28 +178,30 @@ docker compose -f infra/local/docker-compose.yml down -v   # wipe DB data
 docker compose -f infra/local/docker-compose.yml rm -f nginx
 git clean -xdf node_modules '*/dist' '*/tsconfig.tsbuildinfo'
 ```
+
 Rule: **never** wipe volumes while you are mid-debugging a transaction problem — you will lose the
 evidence (locks, query plans, outbox rows) that proves the diagnosis.
 
 ## 10. Troubleshooting: symptom → cause
 
-| Symptom | Cause | Fix |
-|---|---|---|
-| `port is already allocated` | infra or a previous app still running | `pnpm infra:down`; `lsof -i :3000` |
-| `ECONNREFUSED 5432` | using the default port instead of 5433 | fix `*_DB_URL`, the compose maps 5433 |
-| `password authentication failed` | `.env` not copied / changed user | `cp infra/local/.env.example infra/local/.env` |
-| app exits code 1 instantly | config validation failed (by design) | read the single error line |
-| `/health/ready` 503 but app "works" | DB down or draining flag stuck | `ps` the container, check pool metric |
-| traces missing in Jaeger | OTel not initialised before app creation, or collector down | init order in `main.ts`, `docker compose ps otel-collector` |
-| grafana has no data | prometheus target not wired | fix `infra/local/prometheus.yml` target, reload |
-| mailhog empty | SMTP not configured / notification consumer not running | check `.env` SMTP host `localhost:1025`, start worker |
-| nginx 502 | upstream app not on :3000 inside the container's view | `host.docker.internal` mapping, app listening on 0.0.0.0 |
-| everything "works" but no data | you hit a cached/other DB | confirm port 5433 and service name in logs |
+| Symptom                             | Cause                                                       | Fix                                                         |
+| ----------------------------------- | ----------------------------------------------------------- | ----------------------------------------------------------- |
+| `port is already allocated`         | infra or a previous app still running                       | `pnpm infra:down`; `lsof -i :3000`                          |
+| `ECONNREFUSED 5432`                 | using the default port instead of 5433                      | fix `*_DB_URL`, the compose maps 5433                       |
+| `password authentication failed`    | `.env` not copied / changed user                            | `cp infra/local/.env.example infra/local/.env`              |
+| app exits code 1 instantly          | config validation failed (by design)                        | read the single error line                                  |
+| `/health/ready` 503 but app "works" | DB down or draining flag stuck                              | `ps` the container, check pool metric                       |
+| traces missing in Jaeger            | OTel not initialised before app creation, or collector down | init order in `main.ts`, `docker compose ps otel-collector` |
+| grafana has no data                 | prometheus target not wired                                 | fix `infra/local/prometheus.yml` target, reload             |
+| mailhog empty                       | SMTP not configured / notification consumer not running     | check `.env` SMTP host `localhost:1025`, start worker       |
+| nginx 502                           | upstream app not on :3000 inside the container's view       | `host.docker.internal` mapping, app listening on 0.0.0.0    |
+| everything "works" but no data      | you hit a cached/other DB                                   | confirm port 5433 and service name in logs                  |
 
 ## 11. One-command reality (target state, stage 5)
 
 ```bash
 pnpm infra:up && pnpm --filter '@atlas/app-*' build && node apps/atlas-monolith/dist/main.js
 ```
+
 Wrap it in `tooling/scripts/dev.sh` and make CI use the same primitives. If your startup needs a
 README paragraph to work, it is a bug in the developer experience, and you will feel it every day.

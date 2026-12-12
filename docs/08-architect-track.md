@@ -3,7 +3,7 @@
 You do not become an architect by writing more code. You become one when other people can make good
 decisions without you, using artefacts you left behind.
 
----
+______________________________________________________________________
 
 ## 1. Non-functional requirements as first-class input
 
@@ -19,6 +19,7 @@ NFR-06 Cost: ≤ $X per 1k orders; log volume ≤ Y GB/day.
 NFR-07 Evolvability: any service deployable independently, no coordinated releases.
 NFR-08 Security: OWASP ASVS L2 for auth surfaces; audit trail for money/admin actions.
 ```
+
 Every design decision must cite which NFR it serves or trades against. If nothing cites it, delete it.
 
 ## 2. Decision mechanics
@@ -34,16 +35,18 @@ Every design decision must cite which NFR it serves or trades against. If nothin
 ## 3. Architecture description that stays true
 
 Minimum viable blueprint (`docs/blueprint.md`):
+
 1. Context diagram (who/what talks to Atlas, in/out of scope).
-2. Container diagram (apps, services, datastores, broker, external providers).
-3. Bounded contexts + context map with relationship types.
-4. Data ownership table: table → single writer service → consumers.
-5. Critical journeys with latency budget per hop.
-6. Deployment topology + environments + failure domains.
-7. NFR table and the current measured values.
-8. Deliberate non-goals with "revisit when …".
+1. Container diagram (apps, services, datastores, broker, external providers).
+1. Bounded contexts + context map with relationship types.
+1. Data ownership table: table → single writer service → consumers.
+1. Critical journeys with latency budget per hop.
+1. Deployment topology + environments + failure domains.
+1. NFR table and the current measured values.
+1. Deliberate non-goals with "revisit when …".
 
 Then make it *self-enforcing* (fitness functions), or it is fiction within a quarter:
+
 - dependency rules in ESLint/dependency-cruiser (no cross-module deep imports)
 - event schema compatibility check in CI
 - contract tests between services
@@ -52,15 +55,15 @@ Then make it *self-enforcing* (fitness functions), or it is fiction within a qua
 
 ## 4. Evolution patterns (with when-to-use)
 
-| Pattern | Use when | Danger |
-|---------|----------|--------|
-| Strangler fig | replacing a live component incrementally | two paths alive forever if the old one is never deleted |
-| Branch by abstraction | changing an implementation under callers | abstraction leaks, then freezes |
-| Expand/contract (schema) | any breaking schema change | skipping the backfill verification |
-| Dark launch / shadow | validating a new path on real traffic | shadow writes with side effects (guard them!) |
-| Feature flags | rollout + kill switch | flags never removed = permanent complexity |
-| Event versioning + dual publish | consumer migration | forgetting the removal date |
-| Modularisation → extraction | proven seam + org need | extracting for résumé, not for reasons |
+| Pattern                         | Use when                                 | Danger                                                  |
+| ------------------------------- | ---------------------------------------- | ------------------------------------------------------- |
+| Strangler fig                   | replacing a live component incrementally | two paths alive forever if the old one is never deleted |
+| Branch by abstraction           | changing an implementation under callers | abstraction leaks, then freezes                         |
+| Expand/contract (schema)        | any breaking schema change               | skipping the backfill verification                      |
+| Dark launch / shadow            | validating a new path on real traffic    | shadow writes with side effects (guard them!)           |
+| Feature flags                   | rollout + kill switch                    | flags never removed = permanent complexity              |
+| Event versioning + dual publish | consumer migration                       | forgetting the removal date                             |
+| Modularisation → extraction     | proven seam + org need                   | extracting for résumé, not for reasons                  |
 
 ## 5. Capacity & cost model (one page, numbers you defend)
 
@@ -68,6 +71,7 @@ Then make it *self-enforcing* (fitness functions), or it is fiction within a qua
 traffic (rps, peak factor) → CPU per request (measured) → pods → DB connections → DB instance class
 → queue depth/partitions → storage growth/month → cost per component → cost per 1k requests
 ```
+
 Do it for 1×, 10×, 100×; name the **first** limiting factor at each step and its fix cost. That table
 is the single most convincing artefact in a senior/architect interview.
 
@@ -107,8 +111,8 @@ is the single most convincing artefact in a senior/architect interview.
 ## 10. Architect interview format you should expect
 
 1. Design a system (10–15 min) → they probe consistency, failure, rollout, cost.
-2. "Tell me about a decision you reversed and why"  → tests intellectual honesty.
-3. "Your team wants X, you think it is wrong" → tests influence without authority.
-4. "Here is our architecture diagram, critique it" → tests pattern literacy + tact.
-5. Numbers round: availability, capacity, latency budget, error budget math.
-Prepare one 5-minute story per bullet. Stories with numbers beat opinions every time.
+1. "Tell me about a decision you reversed and why" → tests intellectual honesty.
+1. "Your team wants X, you think it is wrong" → tests influence without authority.
+1. "Here is our architecture diagram, critique it" → tests pattern literacy + tact.
+1. Numbers round: availability, capacity, latency budget, error budget math.
+   Prepare one 5-minute story per bullet. Stories with numbers beat opinions every time.

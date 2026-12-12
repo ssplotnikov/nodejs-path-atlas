@@ -6,7 +6,7 @@ Learning without an exit date becomes a hobby; applying without an artifact beco
 **Target:** middle (or middle+) Backend Node.js / NestJS position, remote or hybrid.
 **Hard exit date: 16 weeks from stage 1, 10 h/week.** If a stage overruns, cut scope (§7), do not move the date.
 
----
+______________________________________________________________________
 
 ## 1. What "middle" means in the offer, restated as deliverables
 
@@ -14,14 +14,14 @@ An employer pays middle for: *ships features alone in existing code, does not cr
 can debug, writes tests, reviews others' code, explains trade-offs.*
 So the plan optimises for **evidence of those five**, not for "finished curriculum".
 
-| Employer signal | Artifact in this repo that proves it |
-|---|---|
-| Ships features alone | 4–6 closed features per stage, each with tests + PR description |
+| Employer signal           | Artifact in this repo that proves it                             |
+| ------------------------- | ---------------------------------------------------------------- |
+| Ships features alone      | 4–6 closed features per stage, each with tests + PR description  |
 | Does not create incidents | pitfall-driven tests: duplicate event, SIGTERM, tenant leak, N+1 |
-| Can debug | `docs/journal/` entries with real trace, numbers, root cause |
-| Writes tests | domain tests with zero mocks, Testcontainers integration tests |
-| Reviews code | 5 review notes in `docs/reviews/` (own PRs and one OSS PR) |
-| Explains trade-offs | ADRs + `docs/10-why-this-architecture.md` rehearsed out loud |
+| Can debug                 | `docs/journal/` entries with real trace, numbers, root cause     |
+| Writes tests              | domain tests with zero mocks, Testcontainers integration tests   |
+| Reviews code              | 5 review notes in `docs/reviews/` (own PRs and one OSS PR)       |
+| Explains trade-offs       | ADRs + `docs/10-why-this-architecture.md` rehearsed out loud     |
 
 ## 2. Stage order for the job (not for completeness)
 
@@ -32,20 +32,21 @@ So the plan optimises for **evidence of those five**, not for "finished curricul
                      ↑
               5 one service extraction — OPTIONAL, only if target jobs list microservices
 ```
+
 Stages 7–8 are **not** on the job path. They are your post-hire / senior track; they only add
 interview small talk. Read them, do not build them now.
 
 ## 3. Week-by-week (10 h/week, ~16 weeks)
 
-| Weeks | Focus | Output that goes into the repo | Gate before advancing |
-|-------|-------|-------------------------------|-----------------------|
-| 1–2 | Stage 0: TS strict + Node runtime + pnpm/turbo | workspace skeleton, lint/tsconfig base, 1 blog-length journal entry on event loop | CI green + typecheck + tests < 2 min |
-| 3–5 | Stage 1: Nest core, vertical slices, config, errors, OpenAPI | `apps/atlas-monolith` with catalog+orders, global pipe/filter/config, 20 domain+api tests | deleting a guard breaks a test; no logic in controllers |
-| 6–8 | Stage 2: Postgres, migrations, ports/adapters, tx, optimistic lock | schema+migrations, repo ports+adapters, 10 Testcontainers tests, 3 `EXPLAIN` notes | domain imports nothing from ORM/Nest |
-| 9–11 | Stage 3: authN/authZ/tenancy/audit | JWT+JWKS guard, tenant context (ALS), RBAC+1 ABAC rule, cross-tenant leak suite, threat model | leak test fails loudly if tenant filter removed |
-| 12–13 | Stage 4: outbox, consumer, DLQ, idempotency, graceful shutdown | outbox+relay, idempotent consumer, replay CLI, SIGTERM drain test | duplicate delivery harmless; queue lag alert |
-| 14–15 | Stage 6: OTel, metrics, 3 SLOs, load test | `ops/slo`, dashboards-as-code, load report p50/p95/p99, 1 bottleneck fixed with before/after | alert → trace in < 2 clicks |
-| 16 | Packaging + applications at full speed | README with numbers, 5 ADRs polished, 8 deep-dives rehearsed, resume updated | 10 applications/week out the door |
+| Weeks | Focus                                                              | Output that goes into the repo                                                                | Gate before advancing                                   |
+| ----- | ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| 1–2   | Stage 0: TS strict + Node runtime + pnpm/turbo                     | workspace skeleton, lint/tsconfig base, 1 blog-length journal entry on event loop             | CI green + typecheck + tests < 2 min                    |
+| 3–5   | Stage 1: Nest core, vertical slices, config, errors, OpenAPI       | `apps/atlas-monolith` with catalog+orders, global pipe/filter/config, 20 domain+api tests     | deleting a guard breaks a test; no logic in controllers |
+| 6–8   | Stage 2: Postgres, migrations, ports/adapters, tx, optimistic lock | schema+migrations, repo ports+adapters, 10 Testcontainers tests, 3 `EXPLAIN` notes            | domain imports nothing from ORM/Nest                    |
+| 9–11  | Stage 3: authN/authZ/tenancy/audit                                 | JWT+JWKS guard, tenant context (ALS), RBAC+1 ABAC rule, cross-tenant leak suite, threat model | leak test fails loudly if tenant filter removed         |
+| 12–13 | Stage 4: outbox, consumer, DLQ, idempotency, graceful shutdown     | outbox+relay, idempotent consumer, replay CLI, SIGTERM drain test                             | duplicate delivery harmless; queue lag alert            |
+| 14–15 | Stage 6: OTel, metrics, 3 SLOs, load test                          | `ops/slo`, dashboards-as-code, load report p50/p95/p99, 1 bottleneck fixed with before/after  | alert → trace in < 2 clicks                             |
+| 16    | Packaging + applications at full speed                             | README with numbers, 5 ADRs polished, 8 deep-dives rehearsed, resume updated                  | 10 applications/week out the door                       |
 
 **Compressed variants:** 20 h/week → 8 weeks (drop stage 4 depth to outbox+idempotent consumer only).
 5 h/week → ~7 months (acceptable only with a written date; otherwise you will drift).
@@ -58,18 +59,19 @@ interview small talk. Read them, do not build them now.
 2 h  tests + hardening: the pitfall for this stage, written as a failing test first
 1 h  write: journal entry (what broke, exact error, fix, number) + ADR if a trade-off appeared
 ```
+
 Sunday 30 min: update the progress tracker at the bottom of this file. Non-negotiable — it is your
 only source of truth about whether you are on schedule.
 
 ## 5. Job-search track (starts week 9, in parallel — not after)
 
-| Week | Action |
-|------|--------|
-| 9 | Resume draft with 3 bullets from this project (§9). GitHub profile README with 5-line project pitch + architecture diagram. |
-| 10 | Buy/borrow 2 mock interviews; answer 8 deep-dives out loud on camera, 2 min each. |
-| 11 | First 5 applications. Note every rejection reason; expect silence, it is not a signal about you. |
-| 12–16 | 10 applications/week. 1 algorithmic task/day (30 min). 1 system-design-lite sketch/week (§6). |
-| 16+ | Keep shipping to the repo weekly (a small feature or a fix) so it does not look abandoned. Recruiters check commit recency. |
+| Week  | Action                                                                                                                      |
+| ----- | --------------------------------------------------------------------------------------------------------------------------- |
+| 9     | Resume draft with 3 bullets from this project (§9). GitHub profile README with 5-line project pitch + architecture diagram. |
+| 10    | Buy/borrow 2 mock interviews; answer 8 deep-dives out loud on camera, 2 min each.                                           |
+| 11    | First 5 applications. Note every rejection reason; expect silence, it is not a signal about you.                            |
+| 12–16 | 10 applications/week. 1 algorithmic task/day (30 min). 1 system-design-lite sketch/week (§6).                               |
+| 16+   | Keep shipping to the repo weekly (a small feature or a fix) so it does not look abandoned. Recruiters check commit recency. |
 
 Funnel reality (per 100 applications): ~10–20 answers, ~5 interviews, 1–3 offers at middle level.
 One "no" from a weak-algorithm round ≠ architecture skill problem — fix the round that failed.
@@ -77,13 +79,13 @@ One "no" from a weak-algorithm round ≠ architecture skill problem — fix the 
 ## 6. The 8 deep-dives you must be able to deliver in 2 minutes, no notes
 
 1. Nest request lifecycle order; where authz truly belongs and why guards alone are not enough.
-2. Why a modular monolith first; the exact seam test you would use to extract a service.
-3. Transaction boundary = use-case boundary; why no HTTP/broker I/O inside a tx.
-4. Optimistic vs pessimistic locking; what happens on a concurrent order placement.
-5. Exactly-once *effect* on an at-least-once broker: outbox + inbox + idempotency key.
-6. Tenant isolation: how it is structural, and the test that proves it cannot leak.
-7. N+1 found by a test/trace; the before/after number and the index you added.
-8. SLO + error budget + burn-rate alert for checkout; p99 vs average.
+1. Why a modular monolith first; the exact seam test you would use to extract a service.
+1. Transaction boundary = use-case boundary; why no HTTP/broker I/O inside a tx.
+1. Optimistic vs pessimistic locking; what happens on a concurrent order placement.
+1. Exactly-once *effect* on an at-least-once broker: outbox + inbox + idempotency key.
+1. Tenant isolation: how it is structural, and the test that proves it cannot leak.
+1. N+1 found by a test/trace; the before/after number and the index you added.
+1. SLO + error budget + burn-rate alert for checkout; p99 vs average.
 
 System-design-lite sketches to be able to draw in 10 min: checkout flow, notification fan-out,
 tenant onboarding, refund saga, read model for order list, rate limiting at the gateway.
@@ -91,11 +93,11 @@ tenant onboarding, refund saga, read model for order list, rate limiting at the 
 ## 7. Cut list (when you are behind — cut in this order)
 
 1. Stage 5 service extraction → replaces with an ADR "why we stopped at a monolith, with a seam plan".
-2. Analytics/experimentation BC → out of scope entirely.
-3. Dashboards-as-code → keep SLO definitions + 1 screenshot of a dashboard.
-4. Chaos suite → keep ONE test: kill the broker mid-flow.
-5. `bff-admin` / `cli` polish → CLI keeps only `replay`.
-6. Beautiful load test → one k6 scenario, 3 numbers, honesty about the environment.
+1. Analytics/experimentation BC → out of scope entirely.
+1. Dashboards-as-code → keep SLO definitions + 1 screenshot of a dashboard.
+1. Chaos suite → keep ONE test: kill the broker mid-flow.
+1. `bff-admin` / `cli` polish → CLI keeps only `replay`.
+1. Beautiful load test → one k6 scenario, 3 numbers, honesty about the environment.
 
 Never cut: tenant leak test, domain tests, outbox+idempotency, one SLO, ADRs, journal.
 
@@ -110,6 +112,7 @@ Never cut: tenant leak test, domain tests, outbox+idempotency, one SLO, ADRs, jo
 ## 9. Resume bullets (fill the numbers, never lie)
 
 > **Atlas — multi-tenant B2B commerce platform (pet project, NestJS/PostgreSQL)**
+>
 > - Designed a modular monolith of 10 bounded contexts with enforced layer boundaries (dependency-cruiser
 >   in CI); extracted `notifications` into a separate service via strangler pattern with zero downtime.
 > - Implemented transactional outbox + idempotent consumers on at-least-once messaging, making

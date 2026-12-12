@@ -2,7 +2,7 @@
 
 Read once, then treat as a checklist in every code review.
 
----
+______________________________________________________________________
 
 ## 1. The request lifecycle — know the order by heart
 
@@ -21,6 +21,7 @@ incoming request
 ```
 
 Consequences you will be asked about:
+
 - **AuthZ belongs in guards for the coarse check and in the use-case for the fine check.**
   Guards can be bypassed by a worker/consumer path; the use-case cannot.
 - **Pipes cannot see the DB.** If validation needs the DB (uniqueness), it is a use-case rule,
@@ -28,7 +29,7 @@ Consequences you will be asked about:
 - **Interceptors wrap the whole controller**, so throwing there can mask real errors (classic
   "catch and return null" bug).
 
----
+______________________________________________________________________
 
 ## 2. Module anatomy: one module = one capability
 
@@ -44,6 +45,7 @@ OrdersModule
 ```
 
 **Rules**
+
 - ✓ Export interfaces/providers, never the whole module's guts.
 - ✓ One `*.module.ts` per capability; `app.module.ts` only composes.
 - ✗ No "SharedModule" that everything imports (becomes a god object in 3 months).
@@ -51,25 +53,27 @@ OrdersModule
 - ✗ No repository provider exported outside its module. Others use your port or an event.
 
 **Circular dependency triage (in order, before `forwardRef`)**
-1. Should this be an event instead of a call? (most common fix)
-2. Is one module doing two jobs? Split.
-3. Should the shared piece move down into `shared-kernel` or a port module?
-4. Only then consider `forwardRef` + a code comment explaining why it is unavoidable.
 
----
+1. Should this be an event instead of a call? (most common fix)
+1. Is one module doing two jobs? Split.
+1. Should the shared piece move down into `shared-kernel` or a port module?
+1. Only then consider `forwardRef` + a code comment explaining why it is unavoidable.
+
+______________________________________________________________________
 
 ## 3. Layer responsibilities (hexagonal-lite)
 
-| Layer | May contain | Forbidden |
-|-------|-------------|-----------|
-| `api/` | controllers, DTOs, mappers, presenters, guards used only here | business rules, transactions |
-| `application/` | use-cases, commands/queries, ports (interfaces), saga steps, event handlers | ORM, Nest HTTP objects, raw SQL |
-| `domain/` | entities, value objects, domain events, policies, domain errors | any import from npm, Nest, ORM, HTTP |
-| `infrastructure/` | ORM entities, repository impl, mappers, outbox writer, external clients (ACL) | business decisions |
+| Layer             | May contain                                                                   | Forbidden                            |
+| ----------------- | ----------------------------------------------------------------------------- | ------------------------------------ |
+| `api/`            | controllers, DTOs, mappers, presenters, guards used only here                 | business rules, transactions         |
+| `application/`    | use-cases, commands/queries, ports (interfaces), saga steps, event handlers   | ORM, Nest HTTP objects, raw SQL      |
+| `domain/`         | entities, value objects, domain events, policies, domain errors               | any import from npm, Nest, ORM, HTTP |
+| `infrastructure/` | ORM entities, repository impl, mappers, outbox writer, external clients (ACL) | business decisions                   |
 
 Practical test: **can you unit-test the domain with zero mocks?** If not, an import is leaking.
 
 ### Use-case contract (shape, not code)
+
 - one public method, one transaction
 - input = command (already validated, already authorized)
 - output = domain result or a DTO-safe result type
@@ -77,29 +81,30 @@ Practical test: **can you unit-test the domain with zero mocks?** If not, an imp
 - idempotency handled here (key + fingerprint check), not in the controller
 
 ### Transaction rules
+
 - Transaction boundary = use-case boundary. Repository methods never open transactions.
 - Never perform HTTP/broker I/O inside a DB transaction; write to outbox instead.
 - One aggregate per transaction; multi-aggregate = events + eventual consistency.
 - Prefer optimistic concurrency; use row locks only where contention is proven by a metric.
 
----
+______________________________________________________________________
 
 ## 4. Dependency injection rules
 
-| Rule | Why |
-|------|-----|
-| Singleton by default. No `Scope.REQUEST` unless audited. | request scope cascades: every injected provider becomes per-request, killing perf. |
-| Inject by token for ports (`ORDER_REPOSITORY`), by class only for internal collaborators. | lets you swap adapters and keeps the module boundary honest. |
-| No `useFactory` magic without a comment naming the trade-off. | future-you cannot debug what a factory built. |
-| No pulling providers via `app.get()` inside business code. | that is a service locator, untestable. |
-| `@Injectable()` on a class that nothing injects = dead code. Delete. | |
-| Request-scoped data (tenant, user, trace) → use `AsyncLocalStorage`, not request-scoped providers. | zero DI cascade, works from workers too. |
+| Rule                                                                                               | Why                                                                                |
+| -------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| Singleton by default. No `Scope.REQUEST` unless audited.                                           | request scope cascades: every injected provider becomes per-request, killing perf. |
+| Inject by token for ports (`ORDER_REPOSITORY`), by class only for internal collaborators.          | lets you swap adapters and keeps the module boundary honest.                       |
+| No `useFactory` magic without a comment naming the trade-off.                                      | future-you cannot debug what a factory built.                                      |
+| No pulling providers via `app.get()` inside business code.                                         | that is a service locator, untestable.                                             |
+| `@Injectable()` on a class that nothing injects = dead code. Delete.                               |                                                                                    |
+| Request-scoped data (tenant, user, trace) → use `AsyncLocalStorage`, not request-scoped providers. | zero DI cascade, works from workers too.                                           |
 
 Multi-tenancy note: the tenant context must be **ambient** (ALS) so a repository adapter can enforce
 `WHERE tenant_id = current_tenant` without every method taking a tenant param. Then write a test
 that fails if any query runs without tenant context.
 
----
+______________________________________________________________________
 
 ## 5. Configuration, validation, errors
 
@@ -113,24 +118,24 @@ that fails if any query runs without tenant context.
   `details`. Log 5xx as errors with stack; log 4xx as info without stack. Never leak internal codes.
 - Never `throw new Error("something")` for expected branches; never return 200 with `{error}`.
 
----
+______________________________________________________________________
 
 ## 6. Testing per layer (what to test where)
 
-| Layer | Test type | Speed | What it proves |
-|-------|-----------|-------|----------------|
-| domain | unit, no mocks | ms | invariants, state machine, money math |
-| application | unit with fake ports | ms | orchestration, idempotency, error paths |
-| infrastructure | integration (Testcontainers) | s | SQL correctness, mappers, tx, outbox |
-| module wiring | Nest `Test.createTestingModule` | ms | DI graph resolves, guards bound, filters applied |
-| API | e2e supertest | s | status codes, validation, authz matrix, problem+json |
-| cross-service | contract + journey e2e | 10s+ | compatibility, saga happy/sad paths |
+| Layer          | Test type                       | Speed | What it proves                                       |
+| -------------- | ------------------------------- | ----- | ---------------------------------------------------- |
+| domain         | unit, no mocks                  | ms    | invariants, state machine, money math                |
+| application    | unit with fake ports            | ms    | orchestration, idempotency, error paths              |
+| infrastructure | integration (Testcontainers)    | s     | SQL correctness, mappers, tx, outbox                 |
+| module wiring  | Nest `Test.createTestingModule` | ms    | DI graph resolves, guards bound, filters applied     |
+| API            | e2e supertest                   | s     | status codes, validation, authz matrix, problem+json |
+| cross-service  | contract + journey e2e          | 10s+  | compatibility, saga happy/sad paths                  |
 
 Pyramid reframed for a modular monolith: **many domain/application units, a solid layer of
 module-integration tests, a thin e2e of journeys J1–J5, plus non-functional suites**
 (load, chaos, security). Coverage number is a smoke detector, not a goal.
 
----
+______________________________________________________________________
 
 ## 7. Health, lifecycle, shutdown
 
@@ -142,7 +147,7 @@ module-integration tests, a thin e2e of journeys J1–J5, plus non-functional su
   flush telemetry → close pools. Without this, every deploy loses messages.
 - Never `process.exit(0)` in business code.
 
----
+______________________________________________________________________
 
 ## 8. Sensible defaults to adopt in stage 1 (and never revisit)
 

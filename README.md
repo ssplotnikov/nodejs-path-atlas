@@ -14,13 +14,13 @@ idempotency, async messaging, audit trails, SLOs — every hard problem an archi
 
 ## Start here
 
-| You want | Open |
-|---|---|
-| To do the next concrete thing | `docs/13-hands-on-steps.md` |
-| To know what a folder/service is | `docs/14-project-map.md` |
-| To start infra + app correctly | `docs/15-how-to-start.md` |
-| The learning path and gates | `docs/01-learning-path.md` + `docs/11-job-plan.md` |
-| To understand why it is designed this way | `docs/10-why-this-architecture.md` |
+| You want                                  | Open                                               |
+| ----------------------------------------- | -------------------------------------------------- |
+| To do the next concrete thing             | `docs/13-hands-on-steps.md`                        |
+| To know what a folder/service is          | `docs/14-project-map.md`                           |
+| To start infra + app correctly            | `docs/15-how-to-start.md`                          |
+| The learning path and gates               | `docs/01-learning-path.md` + `docs/11-job-plan.md` |
+| To understand why it is designed this way | `docs/10-why-this-architecture.md`                 |
 
 ```bash
 pnpm install            # workspace deps
@@ -30,16 +30,16 @@ pnpm infra:up           # postgres, redis, broker, jaeger, grafana, mailhog
 
 ## Repository map
 
-| Path | Purpose |
-|------|---------|
-| `apps/` | Runnable processes: monolith (stages 1–5), gateway, BFFs, workers, CLI |
-| `services/` | Bounded-context services (skeletons now; used at stage 5) |
-| `libs/` | Shared platform + contracts. Domain-free, versioned, minimal |
-| `tooling/` | Lint, tsconfig, generators, verify script |
-| `infra/` | local compose, docker, k8s, helm, terraform |
-| `tests/` | Cross-package: e2e, contract, load, chaos, security |
-| `ops/` | SLOs, dashboards-as-code, alerts, on-call |
-| `docs/` | Curriculum, blueprint, map, steps, ADRs, runbooks |
+| Path        | Purpose                                                                |
+| ----------- | ---------------------------------------------------------------------- |
+| `apps/`     | Runnable processes: monolith (stages 1–5), gateway, BFFs, workers, CLI |
+| `services/` | Bounded-context services (skeletons now; used at stage 5)              |
+| `libs/`     | Shared platform + contracts. Domain-free, versioned, minimal           |
+| `tooling/`  | Lint, tsconfig, generators, verify script                              |
+| `infra/`    | local compose, docker, k8s, helm, terraform                            |
+| `tests/`    | Cross-package: e2e, contract, load, chaos, security                    |
+| `ops/`      | SLOs, dashboards-as-code, alerts, on-call                              |
+| `docs/`     | Curriculum, blueprint, map, steps, ADRs, runbooks                      |
 
 ## Documents
 
@@ -57,6 +57,7 @@ pnpm infra:up           # postgres, redis, broker, jaeger, grafana, mailhog
 - `docs/13-hands-on-steps.md` — **numbered steps 1…54**, each with a "Prove it" command
 - `docs/14-project-map.md` — what every folder/service/lib/infra file is and why
 - `docs/15-how-to-start.md` — run order, every command, nginx, troubleshooting
+- `docs/16-environment-variables.md` — every env var, what it does, and why the port is 5433
 - `docs/adr/` — template + backlog of 22 decisions you must make yourself
 
 > Rule of the repo: **you may not read the answer of a later stage before the current one is green.**

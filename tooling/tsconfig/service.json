@@ -9,5 +9,3 @@
     "composite": false
   }
 }
-// Cross-package imports use the pnpm workspace: import { X } from '@atlas/contracts'.
-// No tsconfig `paths` magic: turbo builds dependencies first, so resolution matches production.
