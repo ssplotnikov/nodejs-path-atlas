@@ -9,7 +9,8 @@ spec:
   maxReplicas: 10
   metrics:
     - type: Resource
-      resource: { name: cpu, target: { type: Utilization, averageUtilization: 70 } }
+      resource:
+        { name: cpu, target: { type: Utilization, averageUtilization: 70 } }
   # TODO(you, stage 6): for consumers add an external queue-lag metric. CPU alone is blind for I/O-bound workers.
   behavior:
     scaleDown: { stabilizationWindowSeconds: 300 }
