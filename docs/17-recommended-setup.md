@@ -1,3 +1,4 @@
+[lean-ctx gateway: 1 secret(s) redacted]
 # 17 — Recommended setup (machine, runtimes, IDE, ports)
 
 Copy-paste setup for a laptop that runs this repo without pain. Verified target: **Apple Silicon
@@ -104,8 +105,8 @@ curl -i localhost:3000/health/live
 ## 8. No-Docker path (works up to stage 3)
 
 ```bash
-brew install postgresql@16 redis
-brew services start postgresql@16 && brew services start redis
+brew install postgresql@17 redis
+brew services start postgresql@17 && brew services start redis
 createdb atlas && psql -d atlas -c 'select version()'
 # then point env at the real default ports:
 #   ATLAS_DB_URL=postgres://$(whoami)@localhost:5432/atlas
@@ -129,7 +130,7 @@ node -v                       # 20.x or 22.x, not 26/nightly
 pnpm -v                       # 9.x
 docker ps | wc -l             # 9 lines = daemon ok + 8 containers
 docker compose -f infra/local/docker-compose.yml ps | grep -c healthy   # 3 (postgres, redis, broker)
-psql "postgres://atlas:atlas@localhost:5433/atlas" -c 'select 1'        # needs libpq client
+psql "postgres://[REDACTED:Database credentials]@localhost:5433/atlas" -c 'select 1'        # needs libpq client
 curl -s localhost:16686 >/dev/null && echo jaeger-ok
 curl -s localhost:3001 >/dev/null && echo grafana-ok
 df -h | awk '/\/$/{print "free:", $4}'

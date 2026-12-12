@@ -27,3 +27,4 @@ Do not copy-paste opinions: decide, write the ADR, then implement. One page max 
 | 0020 | Read model / projection approach for analytics | 7 | one-way | CDC, event projections, nightly ETL |
 | 0021 | Retention & erasure policy (PII, audit) | 7 | one-way | crypto-shredding, redaction, TTL per class |
 | 0022 | Deployment topology and scaling policy | 7 | two-way | rolling, canary, blue-green; HPA metrics |
+| 0023 | Postgres major version + upgrade policy | 1 | one-way (major bumps) | **17.12 chosen** (matches other local project); pin exact tag, minor bumps monthly, major bumps = dump + restore, never in place |
