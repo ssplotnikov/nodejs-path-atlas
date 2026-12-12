@@ -20,6 +20,7 @@ Reading order for understanding, worst-first:
 11. **12-interview-questions** — self-test L1→L5 with probes and red flags.
 12. **13-hands-on-steps** — the executable plan.
 13. **14-project-map** — the inventory.
+14. **15-how-to-start** — start order (infra → migrate → app → edge), nginx, troubleshooting table.
 14. **adr/** — template + 22 decisions you must make yourself.
 
 Conventions:
