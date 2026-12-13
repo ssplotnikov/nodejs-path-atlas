@@ -37,6 +37,18 @@ const LAYERS = {
 };
 
 const NEST = ["@nestjs", "@nestjs/**"];
+// Application-layer exception: use-cases ARE Nest providers (@Injectable/@Inject from
+// @nestjs/common). What must stay out of application/ is the transport toolkit — those are the
+// adapters that make a use-case untestable without an HTTP server.
+const NEST_TRANSPORT = [
+  "@nestjs/platform-express", "@nestjs/platform-express/**",
+  "@nestjs/platform-fastify", "@nestjs/platform-fastify/**",
+  "@nestjs/swagger", "@nestjs/swagger/**",
+  "@nestjs/config", "@nestjs/config/**",
+  "@nestjs/axios", "@nestjs/axios/**",
+  "@nestjs/microservices", "@nestjs/microservices/**",
+  "@nestjs/graphql", "@nestjs/graphql/**",
+];
 const ORM = ["typeorm", "typeorm/**", "@prisma/client", "@prisma/client/**", "@mikro-orm/**", "knex", "knex/**", "pg", "pg/**", "pg-promise", "drizzle-orm", "drizzle-orm/**"];
 const HTTP = ["express", "express/**", "fastify", "fastify/**", "axios", "axios/**", "undici", "undici/**", "node:http", "node:https", "http", "https"];
 const VALIDATION = ["zod", "zod/**", "joi", "joi/**", "class-validator", "class-transformer"];
@@ -177,8 +189,8 @@ export default function createConfig({ tsconfigRootDir }) {
     {
       files: [LAYERS.application],
       rules: packageBans(
-        [...NEST, ...ORM, ...HTTP],
-        "application layer: no Nest HTTP decorators, no ORM, no direct HTTP — depend on ports (docs/04 §3).",
+        [...NEST_TRANSPORT, ...ORM, ...HTTP],
+        "application layer: only @nestjs/common (DI) from Nest — no HTTP transport packages, no ORM, no direct HTTP. Depend on ports (docs/04 §3).",
       ),
     },
     {

@@ -32,7 +32,10 @@ export default {
       from: { path: "src/modules/([^/]+)/" },
       to: {
         path: "src/modules/[^/]+/(domain|application|infrastructure)/",
-        pathNot: "src/modules/$1/",
+        // Two escape hatches, and only these: a sibling's published ports (application/ports,
+        // where the interface + DI token live) and its transport DTOs (api/dto). Everything
+        // else — entities, use-cases, adapters, ORM entities — stays private to its module.
+        pathNot: ["src/modules/$1/", "src/modules/[^/]+/(application/ports|api/dto)/"],
       },
     },
   ],
