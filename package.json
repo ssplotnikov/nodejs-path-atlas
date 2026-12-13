@@ -13,6 +13,7 @@
     "test": "turbo run test",
     "test:integration": "turbo run test:integration",
     "arch": "depcruise --config tools-depcruise.mjs .",
+    "gen:module": "node tooling/generators/new-module/index.mjs",
     "verify": "pnpm lint && pnpm typecheck && pnpm test && pnpm arch",
     "infra:up": "docker compose -f infra/local/docker-compose.yml --env-file infra/local/.env up -d",
     "infra:down": "docker compose -f infra/local/docker-compose.yml down -v",
