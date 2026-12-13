@@ -40,7 +40,8 @@ export class Order {
    *  - total is derivable from lines and never negative
    *  - money is integer minor units; no rounding inside the entity without a stated policy
    */
-  static place(_input: unknown): Order {
+  static place(input: unknown): Order {
+    void input;
     throw new Error('TODO(you, stage 2): implement Order.place with invariants + tests');
   }
 

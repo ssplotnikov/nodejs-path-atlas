@@ -4,6 +4,10 @@
   "compilerOptions": {
     "outDir": "${configDir}/dist",
     "rootDir": "${configDir}/src",
-    "composite": true
+    // composite implies declaration emit (tsc error TS6304 otherwise) and libs publish
+    // "types": "dist/index.d.ts", so declaration/declarationMap are on explicitly here.
+    "composite": true,
+    "declaration": true,
+    "declarationMap": true
   }
 }

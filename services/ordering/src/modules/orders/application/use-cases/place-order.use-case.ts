@@ -1,4 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
+
 import { ORDER_REPOSITORY, type OrderRepository } from '../ports/order.repository.js';
 
 export interface PlaceOrderCommand {
@@ -36,7 +37,7 @@ export class PlaceOrderUseCase {
    *  - price changed between snapshot and commit: keep the snapshot, or re-validate and fail
    *  - outbox relay down: writes still succeed, lag alert fires (never publish inline as a fallback)
    */
-  async execute(command: PlaceOrderCommand): Promise<PlaceOrderResult> {
+  execute(command: PlaceOrderCommand): Promise<PlaceOrderResult> {
     void this.orders;
     void command;
     throw new Error('TODO(you, stage 1): implement PlaceOrderUseCase.execute');
