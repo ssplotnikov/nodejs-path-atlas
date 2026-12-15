@@ -1,0 +1,16 @@
+// apps/bff-web/src/modules/orders/api/controllers/orders.controller.ts
+// WHAT      OrderController: transport entry for the orders slice.
+// WHY HERE  api/controllers is the only place HTTP exists; DTO -> ONE use-case -> presenter.
+// WHY NOT   business rules here: untestable without HTTP and unreachable for other callers.
+// RULES     no entity passthrough, no upstream client calls, fixed status codes.
+// TODO(you) inject GetOrderUseCase; return the presenter-built response.
+
+import { Controller, Get } from '@nestjs/common';
+
+@Controller('orders')
+export class OrderController {
+  @Get()
+  get(): Promise<unknown> {
+    return Promise.reject(new Error("TODO(you): implement OrderController.get"));
+  }
+}
