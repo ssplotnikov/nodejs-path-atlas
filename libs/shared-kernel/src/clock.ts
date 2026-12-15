@@ -14,6 +14,6 @@ export interface Clock {
 
 export class SystemClock implements Clock {
   now(): Date {
-    throw new Error('TODO(you, step 7): implement SystemClock.now');
+    return new Date();
   }
 }
