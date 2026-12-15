@@ -217,11 +217,22 @@ importers:
 
   libs/platform-logging: {}
 
-  libs/platform-messaging: {}
+  libs/platform-messaging:
+    dependencies:
+      '@atlas/contracts':
+        specifier: workspace:*
+        version: link:../contracts
+      '@atlas/shared-kernel':
+        specifier: workspace:*
+        version: link:../shared-kernel
 
   libs/platform-postgres: {}
 
-  libs/platform-redis: {}
+  libs/platform-redis:
+    dependencies:
+      '@atlas/shared-kernel':
+        specifier: workspace:*
+        version: link:../shared-kernel
 
   libs/platform-resilience: {}
 

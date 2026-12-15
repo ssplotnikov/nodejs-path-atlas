@@ -11,6 +11,9 @@
     "lint": "eslint src --max-warnings=0",
     "test": "vitest run --passWithNoTests"
   },
-  "dependencies": {},
+  "dependencies": {
+    "@atlas/contracts": "workspace:*",
+    "@atlas/shared-kernel": "workspace:*"
+  },
   "devDependencies": {}
 }
