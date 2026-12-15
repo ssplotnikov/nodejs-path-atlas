@@ -3,11 +3,7 @@
 // Rules:
 //  - never call randomUUID()/Math.random() directly in domain or application code
 //  - ids are opaque strings; callers must not parse them
-//  - tests use FakeIdGenerator from @atlas/platform-testing for determinism
-//
-// WRITE THE REST YOURSELF if you want a different format (step 7):
-//  - [ ] default implementation returns a v4 UUID
-//  - [ ] test: two calls never collide (batch of 1000)
+//  - FakeIdGenerator lives in @atlas/platform-testing for determinism
 
 import { randomUUID } from 'node:crypto';
 
