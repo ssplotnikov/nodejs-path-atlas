@@ -10,3 +10,5 @@
 //  - no business concepts (Order, Invoice) — this is platform code
 
 export { Money, CurrencyMismatchError, MINOR_UNITS, type Currency } from './money.js';
+export { SystemClock, type Clock } from './clock.js';
+export { SystemIdGenerator, type IdGenerator } from './id-generator.js';
