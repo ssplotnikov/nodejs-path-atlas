@@ -9,4 +9,4 @@
 //  - no imports from apps/ or services/ (that would invert the dependency direction)
 //  - no business concepts (Order, Invoice) — this is platform code
 
-export { Money, MINOR_UNITS, type Currency } from './money.js';
+export { Money, CurrencyMismatchError, MINOR_UNITS, type Currency } from './money.js';

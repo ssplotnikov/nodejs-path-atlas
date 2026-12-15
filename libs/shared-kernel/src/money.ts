@@ -18,6 +18,19 @@ export const MINOR_UNITS = {
 
 export type Currency = keyof typeof MINOR_UNITS;
 
+/** Thrown when two Money values of different currencies meet in arithmetic. */
+export class CurrencyMismatchError extends Error {
+  readonly left: Currency;
+  readonly right: Currency;
+
+  constructor(left: Currency, right: Currency) {
+    super(`Money currency mismatch: ${left} vs ${right} — convert explicitly`);
+    this.name = 'CurrencyMismatchError';
+    this.left = left;
+    this.right = right;
+  }
+}
+
 export class Money {
   readonly amountMinor: number;
   readonly currency: Currency;
@@ -101,7 +114,7 @@ export class Money {
 
   private assertSameCurrency(other: Money): void {
     if (this.currency !== other.currency) {
-      throw new Error(`Money currency mismatch: ${this.currency} vs ${other.currency} — convert explicitly`);
+      throw new CurrencyMismatchError(this.currency, other.currency);
     }
   }
 }
