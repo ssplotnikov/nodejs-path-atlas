@@ -1,6 +1,8 @@
 import { Module } from '@nestjs/common';
 
-import { OrderingModule } from './modules/ordering/ordering.module.js';
+import { HealthModule } from './modules/health/health.module.js';
+// TODO(you, step 17): re-enable once OrderingModule binds ORDER_REPOSITORY
+// import { OrderingModule } from './modules/ordering/ordering.module.js';
 
 /**
  * atlas-monolith composition root. THE product until stage 5: modular monolith with every bounded context inside. Extracted later via strangler.
@@ -10,7 +12,8 @@ import { OrderingModule } from './modules/ordering/ordering.module.js';
  */
 @Module({
   imports: [
-    OrderingModule,
+    HealthModule,
+    // OrderingModule,
     // TODO(you)
     // IdentityModule,
     // TenancyModule,
