@@ -199,9 +199,16 @@ export default function createConfig({ tsconfigRootDir }) {
     },
 
     // ---- Tests: fixtures are allowed to be ugly --------------------------------
+    // Tests are outside every package tsconfig (src-only include; build excludes test/), so
+    // type-aware parsing would fail with "not found by the project service". They get the
+    // non-type-checked parser, same as config scripts above; vitest still type-strips them.
     {
       files: ["**/*.test.ts", "**/*.spec.ts", "**/test/**/*.ts", "**/*.fixture.ts"],
+      ...tseslint.configs.disableTypeChecked,
+      languageOptions: { parserOptions: { projectService: false, project: false } },
       rules: {
+        // Spread first: a literal `rules` key would otherwise replace the whole preset map.
+        ...tseslint.configs.disableTypeChecked.rules,
         "@typescript-eslint/no-explicit-any": "off",
         "@typescript-eslint/no-unsafe-assignment": "off",
         "@typescript-eslint/no-unsafe-argument": "off",
