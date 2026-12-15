@@ -4,8 +4,9 @@
 //  - never call randomUUID()/Math.random() directly in domain or application code
 //  - ids are opaque strings; callers must not parse them
 //  - FakeIdGenerator lives in @atlas/platform-testing for determinism
-
-import { randomUUID } from 'node:crypto';
+//
+// TODO(you, step 7):
+//  - [ ] SystemIdGenerator.next() returns a unique v4 UUID per call
 
 export interface IdGenerator {
   next(): string;
@@ -13,6 +14,6 @@ export interface IdGenerator {
 
 export class SystemIdGenerator implements IdGenerator {
   next(): string {
-    return randomUUID();
+    throw new Error('TODO(you, step 7): implement SystemIdGenerator.next');
   }
 }
