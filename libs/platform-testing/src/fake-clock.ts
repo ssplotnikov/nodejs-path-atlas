@@ -1,4 +1,4 @@
-import type { Clock } from '@atlas/shared-kernel';
+import type { Clock } from "@atlas/shared-kernel";
 
 /**
  * Deterministic clock: starts at a fixed instant, moves only when the test says so.
@@ -9,21 +9,21 @@ import type { Clock } from '@atlas/shared-kernel';
  *  - [ ] set(date) jumps to an explicit instant
  */
 export class FakeClock implements Clock {
-  constructor(start: Date | string = '2024-01-01T00:00:00.000Z') {
-    void start;
+  constructor(private start: Date | string = "2024-01-01T00:00:00.000Z") {
+    this.start = start;
   }
 
   now(): Date {
-    throw new Error('TODO(you, step 7): implement FakeClock.now');
+    return new Date(this.start);
   }
 
   advance(ms: number): void {
-    void ms;
-    throw new Error('TODO(you, step 7): implement FakeClock.advance');
+    const currentMs = new Date(this.start).getTime();
+
+    this.start = new Date(ms + currentMs);
   }
 
   set(date: Date | string): void {
-    void date;
-    throw new Error('TODO(you, step 7): implement FakeClock.set');
+    this.start = new Date(date);
   }
 }

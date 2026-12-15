@@ -2,16 +2,17 @@ import type { IdGenerator } from '@atlas/shared-kernel';
 
 /**
  * Deterministic id generator: prefix + monotonic counter, e.g. `order-1`, `order-2`.
- *
- * TODO(you, step 7):
- *  - [ ] next() returns `${prefix}-${n}` with n starting at 1 and incrementing per call
  */
 export class FakeIdGenerator implements IdGenerator {
+  private readonly prefix: string;
+  private counter = 0;
+
   constructor(prefix = 'id') {
-    void prefix;
+    this.prefix = prefix;
   }
 
   next(): string {
-    throw new Error('TODO(you, step 7): implement FakeIdGenerator.next');
+    this.counter++;
+    return `${this.prefix}-${this.counter}`;
   }
 }

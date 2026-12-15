@@ -8,12 +8,14 @@
 // TODO(you, step 7):
 //  - [ ] SystemIdGenerator.next() returns a unique v4 UUID per call
 
+import { randomUUID } from 'node:crypto';
+
 export interface IdGenerator {
   next(): string;
 }
 
 export class SystemIdGenerator implements IdGenerator {
   next(): string {
-    throw new Error('TODO(you, step 7): implement SystemIdGenerator.next');
+    return randomUUID();
   }
 }
