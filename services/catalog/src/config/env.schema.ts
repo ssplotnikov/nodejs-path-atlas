@@ -1,12 +1,34 @@
-// services/catalog/src/config/env.schema.ts
+// Env schema for catalog — skeleton.
 //
-// TODO(you): one schema for every environment variable this service reads.
-// Rules:
-//  - validate at boot; the process must refuse to start on an invalid value
-//  - no `process.env` reads anywhere else in the codebase (lint rule)
-//  - secrets have no defaults; booleans/numbers are parsed explicitly, never coerced implicitly
-//  - export a typed config object (or a Nest provider) — not the raw env
+// process.env is read once in @atlas/platform-config; this folder only defines the schema.
 //
-// Fields this service needs first:
-//   db url/pool, statement timeout, broker url, outbox relay interval, feature flags url
-export {};
+// TODO(you):
+//  - [ ] zod schema: NODE_ENV (development|test|production, default development),
+//        PORT (integer 1..65535, default 3000), LOG_LEVEL (fatal|error|warn|info|debug|trace, default info)
+//  - [ ] add every var this process actually reads (docs/16-environment-variables.md), no more
+//  - [ ] secrets never have defaults: missing -> invalid, not "changeme"
+//  - [ ] unknown OS env vars are ignored (process.env is shared with the shell)
+//  - [ ] invalid value -> InvalidEnvError with ONE line: "invalid config: PORT=abc (expected integer 1..65535)"
+
+import type { RawEnv } from '@atlas/platform-config';
+
+export type NodeEnv = 'development' | 'test' | 'production';
+export type LogLevel = 'fatal' | 'error' | 'warn' | 'info' | 'debug' | 'trace';
+
+export interface Env {
+  readonly NODE_ENV: NodeEnv;
+  readonly PORT: number;
+  readonly LOG_LEVEL: LogLevel;
+}
+
+export class InvalidEnvError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = 'InvalidEnvError';
+  }
+}
+
+export function parseEnv(raw: RawEnv): Env {
+  void raw;
+  throw new Error('TODO(you): implement parseEnv');
+}

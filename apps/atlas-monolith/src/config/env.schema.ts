@@ -1,9 +1,11 @@
-// Env schema for atlas-monolith — skeleton for step 8 (YOU WRITE).
+// Env schema for atlas-monolith — skeleton.
 //
-// TODO(you, step 8):
+// process.env is read once in @atlas/platform-config; this folder only defines the schema.
+//
+// TODO(you):
 //  - [ ] zod schema: NODE_ENV (development|test|production, default development),
 //        PORT (integer 1..65535, default 3000), LOG_LEVEL (fatal|error|warn|info|debug|trace, default info)
-//  - [ ] add every var the app actually reads (docs/16-environment-variables.md), no more
+//  - [ ] add every var this process actually reads (docs/16-environment-variables.md), no more
 //  - [ ] secrets never have defaults: missing -> invalid, not "changeme"
 //  - [ ] unknown OS env vars are ignored (process.env is shared with the shell)
 //  - [ ] invalid value -> InvalidEnvError with ONE line: "invalid config: PORT=abc (expected integer 1..65535)"
@@ -28,5 +30,5 @@ export class InvalidEnvError extends Error {
 
 export function parseEnv(raw: RawEnv): Env {
   void raw;
-  throw new Error('TODO(you, step 8): implement parseEnv');
+  throw new Error('TODO(you): implement parseEnv');
 }

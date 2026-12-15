@@ -47,6 +47,9 @@ importers:
 
   apps/api-gateway:
     dependencies:
+      '@atlas/platform-config':
+        specifier: workspace:*
+        version: link:../../libs/platform-config
       '@nestjs/common':
         specifier: ^10.4.4
         version: 10.4.22(class-transformer@0.5.1)(class-validator@0.14.4)(reflect-metadata@0.2.2)(rxjs@7.8.2)
@@ -59,6 +62,9 @@ importers:
       rxjs:
         specifier: ^7.8.1
         version: 7.8.2
+      zod:
+        specifier: ^3.23.8
+        version: 3.25.76
     devDependencies:
       tsx:
         specifier: ^4.19.2
@@ -67,7 +73,7 @@ importers:
   apps/atlas-monolith:
     dependencies:
       '@atlas/platform-config':
-        specifier: workspace:^
+        specifier: workspace:*
         version: link:../../libs/platform-config
       '@nestjs/common':
         specifier: ^10.4.4
@@ -103,6 +109,9 @@ importers:
 
   apps/bff-admin:
     dependencies:
+      '@atlas/platform-config':
+        specifier: workspace:*
+        version: link:../../libs/platform-config
       '@nestjs/common':
         specifier: ^10.4.4
         version: 10.4.22(class-transformer@0.5.1)(class-validator@0.14.4)(reflect-metadata@0.2.2)(rxjs@7.8.2)
@@ -115,6 +124,9 @@ importers:
       rxjs:
         specifier: ^7.8.1
         version: 7.8.2
+      zod:
+        specifier: ^3.23.8
+        version: 3.25.76
     devDependencies:
       tsx:
         specifier: ^4.19.2
@@ -122,6 +134,9 @@ importers:
 
   apps/bff-web:
     dependencies:
+      '@atlas/platform-config':
+        specifier: workspace:*
+        version: link:../../libs/platform-config
       '@nestjs/common':
         specifier: ^10.4.4
         version: 10.4.22(class-transformer@0.5.1)(class-validator@0.14.4)(reflect-metadata@0.2.2)(rxjs@7.8.2)
@@ -134,6 +149,9 @@ importers:
       rxjs:
         specifier: ^7.8.1
         version: 7.8.2
+      zod:
+        specifier: ^3.23.8
+        version: 3.25.76
     devDependencies:
       tsx:
         specifier: ^4.19.2
@@ -141,6 +159,9 @@ importers:
 
   apps/cli:
     dependencies:
+      '@atlas/platform-config':
+        specifier: workspace:*
+        version: link:../../libs/platform-config
       '@nestjs/common':
         specifier: ^10.4.4
         version: 10.4.22(class-transformer@0.5.1)(class-validator@0.14.4)(reflect-metadata@0.2.2)(rxjs@7.8.2)
@@ -153,6 +174,9 @@ importers:
       rxjs:
         specifier: ^7.8.1
         version: 7.8.2
+      zod:
+        specifier: ^3.23.8
+        version: 3.25.76
     devDependencies:
       tsx:
         specifier: ^4.19.2
@@ -160,6 +184,9 @@ importers:
 
   apps/worker-scheduler:
     dependencies:
+      '@atlas/platform-config':
+        specifier: workspace:*
+        version: link:../../libs/platform-config
       '@nestjs/common':
         specifier: ^10.4.4
         version: 10.4.22(class-transformer@0.5.1)(class-validator@0.14.4)(reflect-metadata@0.2.2)(rxjs@7.8.2)
@@ -172,6 +199,9 @@ importers:
       rxjs:
         specifier: ^7.8.1
         version: 7.8.2
+      zod:
+        specifier: ^3.23.8
+        version: 3.25.76
     devDependencies:
       tsx:
         specifier: ^4.19.2
@@ -207,6 +237,9 @@ importers:
 
   services/analytics:
     dependencies:
+      '@atlas/platform-config':
+        specifier: workspace:*
+        version: link:../../libs/platform-config
       '@nestjs/common':
         specifier: ^10.4.4
         version: 10.4.22(class-transformer@0.5.1)(class-validator@0.14.4)(reflect-metadata@0.2.2)(rxjs@7.8.2)
@@ -219,6 +252,9 @@ importers:
       rxjs:
         specifier: ^7.8.1
         version: 7.8.2
+      zod:
+        specifier: ^3.23.8
+        version: 3.25.76
     devDependencies:
       tsx:
         specifier: ^4.19.2
@@ -226,6 +262,9 @@ importers:
 
   services/audit:
     dependencies:
+      '@atlas/platform-config':
+        specifier: workspace:*
+        version: link:../../libs/platform-config
       '@nestjs/common':
         specifier: ^10.4.4
         version: 10.4.22(class-transformer@0.5.1)(class-validator@0.14.4)(reflect-metadata@0.2.2)(rxjs@7.8.2)
@@ -238,6 +277,9 @@ importers:
       rxjs:
         specifier: ^7.8.1
         version: 7.8.2
+      zod:
+        specifier: ^3.23.8
+        version: 3.25.76
     devDependencies:
       tsx:
         specifier: ^4.19.2
@@ -245,6 +287,9 @@ importers:
 
   services/catalog:
     dependencies:
+      '@atlas/platform-config':
+        specifier: workspace:*
+        version: link:../../libs/platform-config
       '@nestjs/common':
         specifier: ^10.4.4
         version: 10.4.22(class-transformer@0.5.1)(class-validator@0.14.4)(reflect-metadata@0.2.2)(rxjs@7.8.2)
@@ -257,6 +302,9 @@ importers:
       rxjs:
         specifier: ^7.8.1
         version: 7.8.2
+      zod:
+        specifier: ^3.23.8
+        version: 3.25.76
     devDependencies:
       tsx:
         specifier: ^4.19.2
@@ -264,6 +312,9 @@ importers:
 
   services/identity:
     dependencies:
+      '@atlas/platform-config':
+        specifier: workspace:*
+        version: link:../../libs/platform-config
       '@nestjs/common':
         specifier: ^10.4.4
         version: 10.4.22(class-transformer@0.5.1)(class-validator@0.14.4)(reflect-metadata@0.2.2)(rxjs@7.8.2)
@@ -276,6 +327,9 @@ importers:
       rxjs:
         specifier: ^7.8.1
         version: 7.8.2
+      zod:
+        specifier: ^3.23.8
+        version: 3.25.76
     devDependencies:
       tsx:
         specifier: ^4.19.2
@@ -283,6 +337,9 @@ importers:
 
   services/notifications:
     dependencies:
+      '@atlas/platform-config':
+        specifier: workspace:*
+        version: link:../../libs/platform-config
       '@nestjs/common':
         specifier: ^10.4.4
         version: 10.4.22(class-transformer@0.5.1)(class-validator@0.14.4)(reflect-metadata@0.2.2)(rxjs@7.8.2)
@@ -295,6 +352,9 @@ importers:
       rxjs:
         specifier: ^7.8.1
         version: 7.8.2
+      zod:
+        specifier: ^3.23.8
+        version: 3.25.76
     devDependencies:
       tsx:
         specifier: ^4.19.2
@@ -302,6 +362,9 @@ importers:
 
   services/ordering:
     dependencies:
+      '@atlas/platform-config':
+        specifier: workspace:*
+        version: link:../../libs/platform-config
       '@atlas/shared-kernel':
         specifier: workspace:*
         version: link:../../libs/shared-kernel
@@ -317,6 +380,9 @@ importers:
       rxjs:
         specifier: ^7.8.1
         version: 7.8.2
+      zod:
+        specifier: ^3.23.8
+        version: 3.25.76
     devDependencies:
       tsx:
         specifier: ^4.19.2
@@ -324,6 +390,9 @@ importers:
 
   services/payments:
     dependencies:
+      '@atlas/platform-config':
+        specifier: workspace:*
+        version: link:../../libs/platform-config
       '@nestjs/common':
         specifier: ^10.4.4
         version: 10.4.22(class-transformer@0.5.1)(class-validator@0.14.4)(reflect-metadata@0.2.2)(rxjs@7.8.2)
@@ -336,6 +405,9 @@ importers:
       rxjs:
         specifier: ^7.8.1
         version: 7.8.2
+      zod:
+        specifier: ^3.23.8
+        version: 3.25.76
     devDependencies:
       tsx:
         specifier: ^4.19.2
@@ -343,6 +415,9 @@ importers:
 
   services/tenancy:
     dependencies:
+      '@atlas/platform-config':
+        specifier: workspace:*
+        version: link:../../libs/platform-config
       '@nestjs/common':
         specifier: ^10.4.4
         version: 10.4.22(class-transformer@0.5.1)(class-validator@0.14.4)(reflect-metadata@0.2.2)(rxjs@7.8.2)
@@ -355,6 +430,9 @@ importers:
       rxjs:
         specifier: ^7.8.1
         version: 7.8.2
+      zod:
+        specifier: ^3.23.8
+        version: 3.25.76
     devDependencies:
       tsx:
         specifier: ^4.19.2

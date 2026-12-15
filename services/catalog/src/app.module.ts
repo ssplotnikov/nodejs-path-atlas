@@ -1,5 +1,7 @@
 import { Module } from '@nestjs/common';
 
+import { HealthModule } from './modules/health/health.module.js';
+
 /**
  * Composition root for the catalog service. Nothing but wiring belongs here.
  *
@@ -11,6 +13,7 @@ import { Module } from '@nestjs/common';
  */
 @Module({
   imports: [
+    HealthModule,
     // TODO(you): ConfigModule/typed config
     // TODO(you): platform modules (postgres, redis, messaging, telemetry providers)
     // TODO(you, stage 2): feature modules below

@@ -1,6 +1,6 @@
-// Health endpoints — skeleton for step 9.
+// Health endpoints for atlas-monolith.
 // /health/live: no dependencies, process is alive -> 200.
-// /health/ready: checks DB/redis/broker -> 503 when a dependency is down. TODO(you, step 9).
+// TODO(you): add /health/ready that checks DB/redis/broker and returns 503 when down.
 
 import { Controller, Get } from '@nestjs/common';
 

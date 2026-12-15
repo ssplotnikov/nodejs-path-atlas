@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { InvalidEnvError, parseEnv } from '../../../src/config/env.schema.js';
 
-describe('parseEnv', () => {
+describe('atlas-monolith parseEnv', () => {
   it('applies safe defaults when nothing is set', () => {
     expect(parseEnv({})).toEqual({ NODE_ENV: 'development', PORT: 3000, LOG_LEVEL: 'info' });
   });
