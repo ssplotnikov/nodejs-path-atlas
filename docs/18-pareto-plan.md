@@ -1,9 +1,9 @@
 # 18 — Pareto plan (80/20)
 
-The 20% of this repo that produces 80% of the hiring signal (middle/middle+ NestJS offer).
-Everything else is optional, post-hire, or deliberately cut.
+Pareto = **ORDER, not scope cut**. You build the whole repo. The 20% first because it produces 80%
+of the hiring signal (middle/middle+ NestJS offer); the remaining 80% is done after, as time allows.
 
-## The 20% — do these, in this order
+## The 20% — do these first, in this order
 
 | # | Slice | Steps | Proof (what a reviewer sees) |
 | - | ----- | ----- | ---------------------------- |
@@ -16,24 +16,27 @@ Everything else is optional, post-hire, or deliberately cut.
 
 That is ~40% of the steps and ~80% of the interview surface.
 
-## The 80% — safe to skip or thin out
+## The 80% — deferred backlog (do after the 20%, in this order, as time allows)
 
-- Stage 5 service extraction (steps 49–54) → replace with one ADR: "why we stopped at the monolith".
-- Stages 7–8 (architect track, economics) → read later, do not build.
-- 8 extracted services under `services/`, `bff-admin`, `cli` beyond `replay`, gateway beyond authn+tenancy → skeletons stay as folders/READMEs only.
-- Analytics/experiments BC, dashboards-as-code, chaos suite, load-test polish (one k6 scenario, 3 numbers is enough).
-- 22-ADR backlog → 5 real ADRs.
-- Skeleton completeness race: do NOT fill every module. The monolith + the 5 platform libs it actually imports
-  (`shared-kernel`, `platform-config`, `platform-testing`, `platform-logging`, `platform-postgres`) are the 20%.
+- Stage 5 service extraction (steps 49–54), then one ADR on the strangler seam.
+- Stages 7–8 (architect track, economics) — read + build after stage 6.
+- Remaining services under `services/`, `bff-admin`, `cli`, gateway slices beyond authn+tenancy.
+- Analytics/experiments BC, dashboards-as-code, chaos suite, full load-test scenarios.
+- ADR backlog: 5 first, the rest later.
+- Skeleton filling order: monolith + the 5 platform libs it imports
+  (`shared-kernel`, `platform-config`, `platform-testing`, `platform-logging`, `platform-postgres`),
+  then the other libs, services, apps.
+
+Nothing is deleted — each item has a place in the order above.
 
 ## Pareto check before any task
 
-1. Does it shorten time-to-offer? (feature/test on the order flow → yes; polishing `bff-admin` → no)
+1. Does it shorten time-to-offer? (feature/test on the order flow → yes; polishing `bff-admin` → later)
 2. Does it produce evidence a reviewer can see? (test, ADR, number, trace → yes)
-3. If cut, who notices? (nobody → cut)
+3. If postponed, what breaks? (nothing → backlog)
 
-## Never cut (cheap, high signal)
+## Do first, never postponed (cheap, high signal)
 
 tenant leak test · domain tests · outbox + idempotency · one SLO · ADRs · journal · README numbers.
 
-See `docs/11-job-plan.md` §7 (cut list) and §8 (stop rules).
+See `docs/11-job-plan.md` §7 and §8.
