@@ -1,10 +1,11 @@
-// Outbound HTTP behind a policy: timeout (mandatory), bounded retry with jitter, breaker, bulkhead.
+// libs/platform-http/src/resilient-client.ts
 //
-// TODO(you):
-//  - [ ] no client without an explicit timeout (default deny)
-//  - [ ] retry only retryable classes (timeout, 5xx, 429); retry budget
-//  - [ ] propagate trace + correlation headers
-//  - [ ] map remote errors to InfrastructureError
+// WHAT      Types for the outbound HTTP client contract: request, result, mandatory policy.
+// WHY HERE  outbound calls are cross-cutting: timeouts/retries/breaker must be one implementation, not 9.
+// WHY NOT   raw fetch/axios per client call: one forgotten timeout becomes a hung request thread,
+//           one unbounded retry loop becomes a retry storm against a sick dependency.
+// RULES     timeout is required, not optional (default deny); retry only retryable classes;
+//           propagate traceparent + correlation headers; map remote errors to InfrastructureError.
 
 export interface RequestPolicy {
   readonly timeoutMs: number;

@@ -1,3 +1,13 @@
+// services/tenancy/src/modules/quotas/infrastructure/persistence/postgres-quota.repository.ts
+//
+// WHAT      Postgres adapter implementing QuotaRepository: SQL, row<->domain mapper, tenant filter.
+// WHY HERE  infrastructure/ is the only layer allowed to touch ORM/DB/platform libs (docs/04 §3).
+// WHY NOT   SQL in the use-case or entity: leaks storage into orchestration and domain, kills portability
+//           and fake-port unit tests.
+// FAILURE   missing tenant filter (silent cross-tenant leak), version mismatch ignored (lost update),
+//           write outside the caller tx (partial write), N+1 on list queries.
+// TODO(you) row mapper (both directions tested), tenant filter, optimistic version check, bind in module.
+
 import { Injectable } from "@nestjs/common";
 
 import type { QuotaRepository } from "../../application/ports/quota.repository.js";

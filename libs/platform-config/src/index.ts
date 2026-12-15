@@ -1,11 +1,7 @@
-// libs/platform-config — public surface.
+// libs/platform-config/src/index.ts
 //
-// Typed, validated configuration loading: process.env is read exactly once, here.
-// Apps refuse to start on invalid config.
-//
-// Keep this file as the ONLY entry point. Rules:
-//  - export interfaces/classes, never internal helpers
-//  - no imports from apps/ or services/ (that would invert the dependency direction)
-//  - no business concepts (Order, Invoice) — this is platform code
+// WHAT      Public surface of platform-config: raw env reader.
+// WHY HERE  every deployable reads config through this lib.
+// WHY NOT   per-app dotenv loaders: precedence and validation drift.
 
 export { readProcessEnv, type RawEnv } from './env.js';

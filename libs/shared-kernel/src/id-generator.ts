@@ -1,12 +1,9 @@
-// IdGenerator port — the only legal source of fresh aggregate/event/correlation ids.
+// libs/shared-kernel/src/id-generator.ts
 //
-// Rules:
-//  - never call randomUUID()/Math.random() directly in domain or application code
-//  - ids are opaque strings; callers must not parse them
-//  - FakeIdGenerator lives in @atlas/platform-testing for determinism
-//
-// TODO(you, step 7):
-//  - [ ] SystemIdGenerator.next() returns a unique v4 UUID per call
+// WHAT      IdGenerator port + SystemIdGenerator (v4 UUID): the only legal source of new ids.
+// WHY HERE  ids appear in domain events, aggregates and envelopes; tests need deterministic ids.
+// WHY NOT   randomUUID() inline: tests assert on ids become flaky and id policy cannot change once.
+// RULES     ids are opaque strings; callers never parse them; tests use FakeIdGenerator.
 
 import { randomUUID } from 'node:crypto';
 

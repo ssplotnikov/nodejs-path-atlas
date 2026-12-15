@@ -1,10 +1,10 @@
-// OTel SDK init + span/metric helpers. Init MUST run before the Nest app is created.
+// libs/platform-telemetry/src/telemetry.ts
 //
-// TODO(you):
-//  - [ ] initTelemetry(serviceName, endpoint): traces + metrics exporters
-//  - [ ] withSpan(name, fn) helper; span name pattern: "<service>.<operation>"
-//  - [ ] W3C traceparent propagation over HTTP and broker headers
-//  - [ ] bounded metric labels (no tenantId/userId as labels)
+// WHAT      initTelemetry() + spanName(): OTel bootstrap and naming convention.
+// WHY HERE  telemetry init must be identical everywhere and run BEFORE the app is created.
+// WHY NOT   per-service OTel setup: sampling/exporters drift and boot spans get lost.
+// RULES     init before NestFactory.create; span names "<service>.<operation>"; bounded metric labels
+//           (never tenantId/userId as labels — cardinality explosion).
 
 export interface TelemetryOptions {
   readonly serviceName: string;

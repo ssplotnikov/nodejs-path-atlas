@@ -1,12 +1,10 @@
-// Money + Currency — integer minor units, never floats.
+// libs/shared-kernel/src/money.ts
 //
-// Rules this type enforces:
-//  - amounts are integers in the currency's minor unit (cents); 0.1 + 0.2 never happens here
-//  - arithmetic across currencies throws instead of silently converting
-//  - rounding policy: the domain never divides. Any split/scaling that cannot be represented
-//    exactly must go through a named policy in the caller (largest-remainder), not through
-//    Math.round floating-point noise.
-//  - no I/O, no framework: a value object reused by every bounded context
+// WHAT      Money value object: integer minor units + ISO currency, exact arithmetic.
+// WHY HERE  money math is the one thing every bounded context must agree on.
+// WHY NOT   number/float: 0.1+0.2 drift becomes refund/compliance bugs; string amounts: comparisons break.
+// RULES     no floats anywhere; cross-currency arithmetic throws CurrencyMismatchError;
+//           the domain never divides (split via a named largest-remainder policy in the caller).
 
 /** Currencies the platform supports, with their minor-unit exponent. */
 export const MINOR_UNITS = {

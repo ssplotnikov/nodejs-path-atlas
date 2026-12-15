@@ -1,11 +1,8 @@
-// libs/contracts — public surface.
+// libs/contracts/src/index.ts
 //
-// OpenAPI + AsyncAPI/JSON Schema + generated types and clients. The ONLY place cross-service
-// wire formats live. Schema first, code second.
-//
-// Keep this file as the ONLY entry point. Rules:
-//  - export interfaces/classes, never internal helpers
-//  - no imports from apps/ or services/ (that would invert the dependency direction)
-//  - no business concepts beyond wire formats
+// WHAT      Public surface of cross-service wire contracts (envelope, events).
+// WHY HERE  contracts/ is the only home for wire formats shared between services.
+// WHY NOT   re-exporting domain models from shared-kernel: those are in-process concepts, not contracts.
+// RULES     export interfaces/classes only; no imports from apps/ or services/; domain-free.
 
 export { EVENT_ENVELOPE_VERSION, type EventEnvelope } from './envelope.js';

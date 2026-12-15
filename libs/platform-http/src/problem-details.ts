@@ -1,10 +1,12 @@
-// RFC 9457 problem+json body shape shared by every HTTP edge.
+// libs/platform-http/src/problem-details.ts
 //
-// TODO(you):
-//  - [ ] map DomainError -> 4xx status + stable code
-//  - [ ] unknown errors -> 500 with no internal details in the body
-//  - [ ] never include stack traces or secrets
-//  - [ ] type = "https://atlas.local/problems/<CODE>"
+// WHAT      problemDetails(): RFC 9457 problem+json body builder.
+// WHY HERE  every HTTP edge (monolith, gateway, BFFs) must emit the same error shape.
+// WHY NOT   ad-hoc { error: string } per controller: clients cannot switch on a stable code,
+//           and stack traces/secret leakage becomes an each-controller decision.
+// RULES     type = https://atlas.local/problems/<CODE>; unknown errors -> 500 with no internals;
+//           traceId always present for correlation.
+// TODO(you) implement; map DomainError at the edge filter (step 9), not inside domain.
 
 export interface ProblemDetailsInput {
   readonly status: number;

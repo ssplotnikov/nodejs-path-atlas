@@ -1,3 +1,12 @@
+// services/ordering/src/modules/carts/api/controllers/carts.controller.ts
+//
+// WHAT      CartController: POST /carts entry point.
+// WHY HERE  api/ is the transport layer: map DTO -> command, call ONE use-case, map result to presenter.
+// WHY NOT   business rules here: untestable without HTTP and unreachable for consumers/CLI;
+//           repos here: controllers never touch storage (ESLint bans ORM imports in api/).
+// RULES     no entity in the response body, no transaction, no loop over repositories.
+// TODO(you, step 18) inject the use-case, build presenter response, fix status codes (201 create).
+
 import { Body, Controller, HttpCode, Post } from "@nestjs/common";
 
 import type { CreateCartRequestDto } from "../dto/create-cart.request.js";

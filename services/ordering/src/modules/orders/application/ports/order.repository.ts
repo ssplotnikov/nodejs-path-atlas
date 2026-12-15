@@ -1,6 +1,13 @@
-// Port (interface) owned by the APPLICATION layer of the orders capability.
-// The domain and use-cases depend on this; Postgres/ORM lives in infrastructure/ and implements it.
-// Nothing here may reference Prisma/TypeORM/Kysely types.
+// services/ordering/src/modules/orders/application/ports/order.repository.ts
+//
+// WHAT      OrderRepository port + DI token: the only way orders use-cases touch storage.
+// WHY HERE  application/ports is public surface of the module: siblings inject the token, never the adapter.
+// WHY NOT   use-cases importing the Postgres adapter directly: couples orchestration to a DB driver and
+//           makes fake-port use-case tests impossible (docs/04 §3).
+// RULES     - use-case owns the transaction; this port NEVER opens one
+//           - tenant filter is enforced in the adapter, not by the caller
+//           - returns domain objects/aggregates, never DB rows or ORM entities
+// TODO(you) keep one method per use-case need; delete methods nobody calls.
 
 import type { Order } from '../../domain/entities/order.js';
 

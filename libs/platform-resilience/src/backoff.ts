@@ -1,9 +1,11 @@
-// Exponential backoff with jitter — the only retry delay policy in the platform.
+// libs/platform-resilience/src/backoff.ts
 //
-// TODO(you):
-//  - [ ] delay = min(maxMs, baseMs * 2^attempt), then jitter within +-jitterRatio
-//  - [ ] never negative; attempt 0-based; capped at maxMs AFTER jitter
-//  - [ ] rng is injectable so tests are deterministic
+// WHAT      backoffDelay(): exponential backoff with jitter.
+// WHY HERE  shared by HTTP retries and broker redelivery: one policy, one place to reason about load.
+// WHY NOT   fixed delay: synchronised retries from many instances hit a recovering dependency at once;
+//           Math.random() inline: non-deterministic tests.
+// RULES     delay = min(maxMs, baseMs * 2^attempt) with jitter +-jitterRatio, never negative,
+//           rng injectable for tests.
 
 export interface BackoffOptions {
   readonly baseMs: number;

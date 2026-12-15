@@ -1,10 +1,10 @@
-// Event envelope helpers: every published message carries ids needed for tracing and dedupe.
+// libs/platform-messaging/src/envelope.ts
 //
-// TODO(you):
-//  - [ ] createEnvelope fills eventId from IdGenerator
-//  - [ ] causationId = id of the command/event that caused this one (null for entry points)
-//  - [ ] schemaVersion defaults to 1; consumers reject unknown versions into DLQ
-//  - [ ] occurredAt serialized as ISO string
+// WHAT      createEnvelope(): builds EventEnvelope with generated eventId and defaults.
+// WHY HERE  every publisher needs the same ids (eventId, correlationId, causationId) filled the same way.
+// WHY NOT   hand-built objects per publisher: one forgotten correlationId breaks tracing end to end.
+// RULES     eventId from IdGenerator port (never randomUUID inline); occurredAt ISO string;
+//           schemaVersion defaults to 1; causationId null only for entry points.
 
 import type { EventEnvelope } from '@atlas/contracts';
 import type { IdGenerator } from '@atlas/shared-kernel';

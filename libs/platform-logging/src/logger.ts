@@ -1,10 +1,10 @@
-// Structured logger port: JSON logs, request/correlation/tenant id, redaction, level per env.
+// libs/platform-logging/src/logger.ts
 //
-// TODO(you):
-//  - [ ] pino setup with level from config
-//  - [ ] correlationId + tenantId fields on every record (from AsyncLocalStorage context)
-//  - [ ] redaction wired through redact()
-//  - [ ] a test that asserts no PII is logged
+// WHAT      Logger port + factory: JSON logs with correlation/tenant ids and redaction.
+// WHY HERE  logging setup is identical in 14 deployables; drift here makes logs unusable across services.
+// WHY NOT   console.log: unstructured, no levels, no correlation, no redaction (also banned by lint).
+// RULES     level from validated config; correlationId+tenantId on every record from ALS context;
+//           records go through redact(); never log request bodies wholesale.
 
 export type LogLevel = 'fatal' | 'error' | 'warn' | 'info' | 'debug' | 'trace';
 

@@ -1,5 +1,15 @@
-// Domain entity: no Nest, no ORM, no HTTP, no npm imports. Pure business rules.
-// The constructor must make invalid states unrepresentable.
+// services/ordering/src/modules/orders/domain/entities/order.ts
+//
+// WHAT      Order aggregate root: identity, invariants, state machine. Owns the rules of orders.
+// WHY HERE  domain/ has zero dependencies (no Nest, no ORM, no npm) so rules are testable with zero mocks
+//           and survive every framework, DB or transport change.
+// WHY NOT   rules in api/ or application/: then a consumer/CLI path can bypass them and tests need HTTP/DB.
+// INVARIANTS (write as tests first, each bullets one test):
+//   - id is not blank, tenantId is required (every aggregate is tenant-scoped)
+//   - only listed state transitions are legal; illegal -> DomainError, not HttpException
+//   - money/quantity as integer minor units (Money from @atlas/shared-kernel), never float
+// FAILURE   two rules in one method, mutable public fields, anemic setters, Date.now() inline.
+// TODO(you) implement Order.create + invariants; tests in test/unit; see docs/02-domain-blueprint.md.
 
 import type { Money } from '@atlas/shared-kernel';
 

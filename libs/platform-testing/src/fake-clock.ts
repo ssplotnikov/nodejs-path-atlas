@@ -1,3 +1,9 @@
+// libs/platform-testing/src/fake-clock.ts
+//
+// WHAT      FakeClock: deterministic Clock for tests (fixed start, advance, set).
+// WHY HERE  test kit lives in platform-testing so no service ships fake code in prod bundles.
+// WHY NOT   vi.useFakeTimers everywhere: global, brittle with promises and I/O; a Clock seam is explicit.
+
 import type { Clock } from "@atlas/shared-kernel";
 
 /**

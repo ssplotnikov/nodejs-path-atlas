@@ -1,5 +1,11 @@
-// Domain entity: no Nest, no ORM, no HTTP, no npm imports. Pure business rules.
-// The constructor must make invalid states unrepresentable; the state machine is the test suite.
+// apps/atlas-monolith/src/modules/ordering/domain/entities/order.ts
+//
+// WHAT      Order aggregate root: lines, total, status state machine (draft/placed/paid/cancelled).
+// WHY HERE  domain/ has zero dependencies: invariants testable with zero mocks.
+// WHY NOT   validation in the controller/DTO: consumers, CLI and event handlers would bypass it.
+// RULES     prices snapshotted at placement; one currency; integer minor units; illegal transition = DomainError.
+// TODO(you, stage 2) implement Order.place and its unit tests.
+
 import { DomainError } from '../errors/domain-error.js';
 
 export type OrderStatus = 'draft' | 'placed' | 'paid' | 'cancelled';

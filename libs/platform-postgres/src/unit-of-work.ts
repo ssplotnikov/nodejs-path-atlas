@@ -1,10 +1,11 @@
-// Unit of Work: the use-case owns exactly one transaction; repositories never open one.
+// libs/platform-postgres/src/unit-of-work.ts
 //
-// TODO(you):
-//  - [ ] withTransaction begins a tx on the driver, passes the tx handle to fn
-//  - [ ] nested withTransaction joins the outer tx (no second BEGIN)
-//  - [ ] fn throws -> rollback and rethrow; success -> commit
-//  - [ ] pool sizing from config, statement timeout, slow-query log
+// WHAT      UnitOfWork port + Postgres implementation over a TxDriver.
+// WHY HERE  transaction boundary is an application concern; the mechanism is infrastructure.
+// WHY NOT   repositories opening their own transactions: partial writes across aggregates,
+//           outbox written outside the state-change tx, nested BEGIN surprises.
+// RULES     use-case calls withTransaction once; nested calls join the outer tx;
+//           throw -> rollback + rethrow; no HTTP/broker call inside the tx.
 
 export interface TxDriver<Tx> {
   begin(): Promise<Tx>;

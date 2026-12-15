@@ -1,6 +1,8 @@
-// libs/platform-feature-flags — public surface.
+// libs/platform-feature-flags/src/index.ts
 //
-// Runtime flags and experiment assignment: per tenant, per percentage, deterministic hashing,
-// kill-switch semantics.
+// WHAT      Public surface: deterministic flag/experiment assignment.
+// WHY HERE  one flag implementation for every service keeps rollout semantics identical.
+// WHY NOT   per-service flag code: semantics drift between services.
+// RULES     export interfaces/classes only; no imports from apps/ or services/; domain-free.
 
 export { assignVariant, type AssignmentInput, type Variant } from './assignment.js';

@@ -1,6 +1,8 @@
-// libs/platform-messaging — public surface.
+// libs/platform-messaging/src/index.ts
 //
-// Broker abstraction, event envelope, publisher (via outbox), consumer base with ack-after-work,
-// dedupe, retry policy, DLQ.
+// WHAT      Public surface: event envelope helper (publisher/consumer base to come).
+// WHY HERE  messaging primitives are shared by every async path.
+// WHY NOT   broker SDK calls scattered in use-cases.
+// RULES     export interfaces/classes only; no imports from apps/ or services/; domain-free.
 
 export { createEnvelope, type CreateEnvelopeInput } from './envelope.js';

@@ -1,3 +1,12 @@
+// services/audit/src/modules/entries/api/dto/create-audit-entry.request.ts
+//
+// WHAT      CreateAuditEntryRequestDto: the wire shape of POST /entries.
+// WHY HERE  api/dto is the transport contract other modules may legitimately import.
+// WHY NOT   reuse the domain entity/command as the DTO: API shape becomes coupled to domain evolution
+//           and clients could set fields they must never control (tenantId, actor).
+// SECURITY  tenantId and actor come ONLY from the verified execution context (ALS), never the body.
+// TODO(you, step 9) class-validator decorators + ValidationPipe (whitelist, forbidNonWhitelisted).
+
 /**
  * Transport shape, NOT the domain input. Convert with an explicit mapper in the controller —
  * a DTO that doubles as a command is how controllers end up holding business rules.

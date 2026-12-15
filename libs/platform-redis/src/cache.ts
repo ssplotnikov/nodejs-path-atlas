@@ -1,9 +1,12 @@
-// Cache client port + an in-memory reference implementation for tests.
+// libs/platform-redis/src/cache.ts
 //
-// TODO(you):
-//  - [ ] get/set/del with TTL in milliseconds (clock comes from Clock port — never Date.now())
-//  - [ ] expired entry behaves like a miss and is evicted lazily
-//  - [ ] optional TTL jitter ratio so a whole tenant's keys do not expire at once
+// WHAT      CacheClient port + InMemoryCache reference implementation.
+// WHY HERE  caching primitives are used by several modules; the in-memory impl makes tests fast and
+//           deterministic without a Redis container.
+// WHY NOT   Date.now() inline for TTL: flaky tests and untestable expiry; direct redis client in
+//           use-cases: couples business logic to infrastructure.
+// RULES     TTL in ms via Clock port; expired == miss (lazy eviction); optional jitter so a whole
+//           tenant does not stampede on expiry.
 
 import type { Clock } from '@atlas/shared-kernel';
 

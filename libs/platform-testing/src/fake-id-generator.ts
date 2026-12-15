@@ -1,3 +1,9 @@
+// libs/platform-testing/src/fake-id-generator.ts
+//
+// WHAT      FakeIdGenerator: deterministic prefix+counter ids for tests.
+// WHY HERE  test kit; keeps assertions readable instead of random UUIDs.
+// WHY NOT   mocking the module: module mocks leak between tests; a port implementation is scoped.
+
 import type { IdGenerator } from '@atlas/shared-kernel';
 
 /**

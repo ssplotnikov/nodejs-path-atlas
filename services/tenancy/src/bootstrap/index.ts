@@ -1,10 +1,10 @@
-// Startup concerns for tenancy: global pipes/filters, prefix, body limits, shutdown hooks.
+// services/tenancy/src/bootstrap/index.ts
 //
-// TODO(you):
-//  - [ ] configureApp(app): ValidationPipe (whitelist, forbidNonWhitelisted, transform),
-//        problem+json exception filter, /v1 prefix, body limit, helmet
-//  - [ ] initTelemetry(): OTel SDK BEFORE NestFactory.create
-//  - [ ] registerShutdown(app): SIGTERM -> not-ready -> stop consumers -> drain -> close pools -> exit 0
+// WHAT      Startup wiring for tenancy: global pipes/filters, prefix, body limits, shutdown hooks.
+// WHY HERE  bootstrap concerns run once around the app, not inside any feature module.
+// WHY NOT   registering pipes/filters in AppModule providers: invisible ordering and untestable boot;
+//           shutdown logic per module: partial drains.
+// RULES     telemetry before app creation; SIGTERM: not-ready -> stop consumers -> drain -> close -> exit 0.
 
 import type { INestApplication } from '@nestjs/common';
 

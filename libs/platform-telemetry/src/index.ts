@@ -1,5 +1,8 @@
-// libs/platform-telemetry — public surface.
+// libs/platform-telemetry/src/index.ts
 //
-// OTel SDK init, span helpers, metric registry, W3C context propagation over HTTP and broker.
+// WHAT      Public surface: telemetry init + span naming.
+// WHY HERE  OTel bootstrap must be identical everywhere.
+// WHY NOT   per-service exporter configs that drift.
+// RULES     export interfaces/classes only; no imports from apps/ or services/; domain-free.
 
 export { initTelemetry, spanName, type TelemetryOptions } from './telemetry.js';

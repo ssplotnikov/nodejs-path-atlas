@@ -1,12 +1,9 @@
-// Clock port — the only legal source of "now" in domain/application code.
+// libs/shared-kernel/src/clock.ts
 //
-// Rules:
-//  - never call new Date() / Date.now() outside this file (tests use a fake clock, CI timezones lie)
-//  - the port returns a fresh Date instance per call
-//  - FakeClock lives in @atlas/platform-testing: fixed time + advance(ms) + set(date)
-//
-// TODO(you, step 7):
-//  - [ ] SystemClock.now() returns a fresh Date for the current instant
+// WHAT      Clock port + SystemClock default: the only legal source of "now" in domain/application.
+// WHY HERE  time is the #1 source of flaky tests and CI timezone bugs; one seam in shared-kernel fixes it.
+// WHY NOT   Date.now()/new Date() inline: untestable expiry/scheduling and timezone-dependent tests.
+// RULES     returns a fresh Date per call; tests use FakeClock from @atlas/platform-testing.
 
 export interface Clock {
   now(): Date;

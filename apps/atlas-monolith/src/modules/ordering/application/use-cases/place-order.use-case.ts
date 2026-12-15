@@ -1,3 +1,11 @@
+// apps/atlas-monolith/src/modules/ordering/application/use-cases/place-order.use-case.ts
+//
+// WHAT      PlaceOrderUseCase: authorize -> idempotency -> quota -> build aggregate -> ONE tx (order + outbox).
+// WHY HERE  orchestration belongs in application/: one public method, one transaction boundary.
+// WHY NOT   logic in controller: cannot be reused by consumers/CLI and untestable without HTTP;
+//           broker publish inside tx: dual-write failure (use outbox).
+// RULES     tenant/actor from execution context only; DomainError for business rejections.
+
 import { Inject, Injectable } from '@nestjs/common';
 
 import { ORDER_REPOSITORY, type OrderRepository } from '../ports/order.repository.js';
